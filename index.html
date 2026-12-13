@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amisadai Modesto | Data Engineering, Lakehouse, QA & GenAI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    :root {
+      --bg-page: #050914;
+      --text-main: #e2e8f0;
+      --text-heading: #ffffff;
+      --text-muted: #94a3b8;
+      --border-main: #1e293b;
+      --card-bg: rgba(15, 23, 42, 0.78);
+      --card-border: rgba(51, 65, 85, 0.72);
+      --sub-bg: rgba(15, 23, 42, 0.9);
+      --canvas-bg: radial-gradient(circle at center, #0f172a 0%, #03060d 100%);
+      --overlay-bg: rgba(2, 6, 23, 0.84);
+      --tooltip-bg: rgba(15, 23, 42, 0.96);
+    }
+
+    html.light {
+      --bg-page: #f1f5f9;
+      --text-main: #1e293b;
+      --text-heading: #0f172a;
+      --text-muted: #475569;
+      --border-main: #cbd5e1;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(203, 213, 225, 0.95);
+      --sub-bg: #f8fafc;
+      --canvas-bg: radial-gradient(circle at center, #ffffff 0%, #e2e8f0 100%);
+      --overlay-bg: rgba(255, 255, 255, 0.9);
+      --tooltip-bg: rgba(255, 255, 255, 0.97);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-heading { color: var(--text-heading); }
+    .theme-muted { color: var(--text-muted); }
+    .theme-border { border-color: var(--border-main); }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+    }
+
+    .sub-card {
+      background: var(--sub-bg);
+      border: 1px solid var(--border-main);
+    }
+
+    #etl-stage {
+      position: relative;
+      width: 100%;
+      height: 490px;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border-main);
+      background: var(--canvas-bg);
+    }
+
+    #tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--tooltip-bg);
+      color: var(--text-main);
+      border: 1px solid #38bdf8;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+      z-index: 30;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      max-width: 300px;
+    }
+
+    .theme-overlay {
+      background: var(--overlay-bg);
+      border: 1px solid var(--border-main);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+  <div class="max-w-7xl mx-auto space-y-8">
+
+    <!-- Hero Header -->
+    <header class="glass-card rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="space-y-3 max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-500 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Data Architecture • ETL/ELT Lakehouse • Data QA • GenAI & FP&A
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold theme-heading">Olá, eu sou o Amisadai Modesto.</h1>
+        <p class="text-sm md:text-base font-semibold text-sky-500">
+          Data Analyst | Python • SQL • Lakehouse • QA Automation • Cloud (AWS) • Business & FP&A
+        </p>
+        <p class="text-sm theme-muted leading-relaxed">
+          Profissional de dados com formação híbrida em <strong class="theme-heading">Análise e Desenvolvimento de Sistemas</strong>,
+          <strong class="theme-heading">Ciências Contábeis</strong> e pós-graduação em <strong class="theme-heading">Big Data & Business Analytics</strong>.
+          Atuo na construção de pipelines de dados confiáveis, arquiteturas analíticas (Medallion / Star Schema / SCD Type 2),
+          <strong class="theme-heading">engenharia de qualidade (Data QA, testes E2E & observabilidade)</strong>, automação de processos financeiros
+          e entrega de indicadores estratégicos que conectam operação e resultado de negócio.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="https://www.linkedin.com/in/amisadai-modesto/" target="_blank"
+             class="inline-flex items-center gap-2 bg-[#0077B5] hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-opacity">
+            LinkedIn
+          </a>
+          <a href="mailto:amisadai_modesto@gmx.com"
+             class="inline-flex items-center gap-2 bg-[#D14836] hover:opacity-90 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-opacity">
+            amisadai_modesto@gmx.com
+          </a>
+          <a href="https://github.com/amisadaimodesto" target="_blank"
+             class="sub-card hover:border-sky-500 text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors">
+            GitHub (@amisadaimodesto)
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-row lg:flex-col items-stretch sm:items-end justify-between gap-3 shrink-0">
+        <button id="theme-toggle" type="button"
+          class="sub-card hover:border-sky-500 text-xs font-semibold rounded-lg px-4 py-2.5 flex items-center justify-center gap-2 cursor-pointer transition-colors">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light Mode</span>
+        </button>
+
+        <button id="burst-etl" type="button"
+          class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold rounded-lg px-4 py-2.5 flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-lg shadow-sky-500/20">
+          ⚡ Disparar Lote ETL + LLM
+        </button>
+
+        <div class="sub-card rounded-xl p-3.5 text-left lg:text-right max-w-[240px]">
+          <span class="block text-[10px] uppercase tracking-wider text-amber-500 font-bold">Certificação em Foco</span>
+          <span class="text-xs font-semibold theme-heading block mt-0.5">AWS Certified Data Engineer</span>
+          <span class="text-[11px] theme-muted">Associate (DEA-C01)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Palco 3D Arquitetura ETL + QA + LLM -->
+    <section class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold theme-heading">Arquitetura Viva 3D — Fluxo ETL, Medallion Lakehouse, Data QA & GenAI</h2>
+          <p class="text-xs theme-muted">Passe o cursor sobre cada módulo 3D para inspecionar a stack aplicada em cada camada do pipeline.</p>
+        </div>
+        <span class="text-[11px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded self-start">
+          PIPELINE STATUS: HEALTHY • 99.9% CONTRACT SLA
+        </span>
+      </div>
+
+      <div id="etl-stage">
+        <div id="tooltip"></div>
+        <div class="absolute top-3 left-3 z-10 theme-overlay rounded-lg px-3.5 py-2.5 text-xs space-y-1.5 backdrop-blur-md">
+          <div class="font-bold theme-heading">Topologia do Pipeline 3D</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span> 1. Ingestão Multi-Fonte (APIs, ERP, SQL, Logs)</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span> 2. Camadas Medallion (Bronze • Silver • Gold)</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> 3. Data QA Gate (Playwright, Pytest, Contracts)</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span> 4. Inteligência (LLM GenAI, GraphFrames, MLlib, BI)</div>
+        </div>
+        <div class="absolute bottom-3 right-3 z-10 text-[11px] theme-muted theme-overlay px-3 py-1 rounded backdrop-blur-md">
+          Arraste para orbitar • Scroll para zoom • Hover nos blocos 3D
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos em Destaque -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-xl font-bold theme-heading">🚀 Projetos em Destaque</h2>
+        <p class="text-xs theme-muted">Soluções end-to-end unindo Engenharia de Dados, Topologia em Grafos, GenAI, QA Automation e FP&A.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Projeto Novo -->
+        <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4 border-sky-500/40">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 text-sky-500">Novo • Live 3D</span>
+              <span class="text-[11px] theme-muted font-mono">Lakehouse + GenAI</span>
+            </div>
+            <h3 class="text-base font-bold theme-heading">Logistics Cloud Lakehouse & 3D Control Tower</h3>
+            <p class="text-xs theme-muted leading-relaxed">
+              Arquitetura Medallion cloud-native (<strong>SeaweedFS S3, Polars, DuckDB, BigQuery</strong>) com auditoria de CT-e, backhaul geoespacial, classificação semântica via <strong>Gemini 3.5 Flash-Lite</strong>, grafos <strong>NetworkX</strong> e <strong>Random Forest</strong> em mapa 3D do Brasil.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-2 border-t theme-border text-xs font-semibold">
+            <a href="https://github.com/amisadaimodesto/logistics-cloud-lakehouse" target="_blank" class="text-sky-500 hover:underline">Repositório &rarr;</a>
+            <a href="https://amisadaimodesto.github.io/logistics-cloud-lakehouse/" target="_blank" class="text-emerald-500 hover:underline">Abrir Demo 3D &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Supply Chain Graph -->
+        <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/15 text-purple-500">Big Data & Grafos</span>
+              <span class="text-[11px] theme-muted font-mono">AUC-ROC 0.938</span>
+            </div>
+            <h3 class="text-base font-bold theme-heading">Supply Chain Graph Lakehouse</h3>
+            <p class="text-xs theme-muted leading-relaxed">
+              Pipeline distribuído com <strong>PySpark, Spark SQL, GraphFrames e MLlib</strong> em <strong>Docker</strong>, modelando malhas logísticas multi-tier com PageRank, Connected Components e previsão de risco de SLA.
+            </p>
+          </div>
+          <div class="pt-2 border-t theme-border text-xs font-semibold">
+            <a href="https://github.com/amisadaimodesto/supply-chain-graph-lakehouse" target="_blank" class="text-sky-500 hover:underline">Ver no GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Retail Open Lakehouse -->
+        <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-500">Analytics Engineering</span>
+              <span class="text-[11px] theme-muted font-mono">dbt + DuckDB</span>
+            </div>
+            <h3 class="text-base font-bold theme-heading">Retail Open Lakehouse</h3>
+            <p class="text-xs theme-muted leading-relaxed">
+              Pipeline end-to-end para varejo aplicando arquitetura Medallion, armazenamento colunar em Parquet, processamento analítico com <strong>DuckDB</strong>, modelagem dimensional com <strong>dbt</strong> e suíte de testes de qualidade.
+            </p>
+          </div>
+          <div class="pt-2 border-t theme-border text-xs font-semibold">
+            <a href="https://github.com/amisadaimodesto/retail-open-lakehouse" target="_blank" class="text-sky-500 hover:underline">Ver no GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <!-- QA Playwright -->
+        <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500">Data QA & E2E</span>
+              <span class="text-[11px] theme-muted font-mono">Playwright + Pytest</span>
+            </div>
+            <h3 class="text-base font-bold theme-heading">Automação de QA & Validação de Pipelines</h3>
+            <p class="text-xs theme-muted leading-relaxed">
+              Suítes de testes E2E e auditoria de dados utilizando <strong>Playwright, Pytest e Allure Report</strong>, cobrindo validação de contratos de dados (schema checks), integridade referencial e evidências automatizadas.
+            </p>
+          </div>
+          <div class="pt-2 border-t theme-border text-xs font-semibold">
+            <a href="https://github.com/amisadaimodesto/qa-playwright-e2e-framework" target="_blank" class="text-sky-500 hover:underline">Ver no GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Alocador Cheques -->
+        <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-500/15 text-sky-500">FinOps & Contábil</span>
+              <span class="text-[11px] theme-muted font-mono">Python + Pandas</span>
+            </div>
+            <h3 class="text-base font-bold theme-heading">Alocador Automático de Cheques por NFs</h3>
+            <p class="text-xs theme-muted leading-relaxed">
+              Motor determinístico em <strong>Python, Pandas e OpenPyXL</strong> para conciliação contábil e rateio FIFO de créditos por notas fiscais, gerando relatórios auditáveis em Excel e execução via Google Colab.
+            </p>
+          </div>
+          <div class="pt-2 border-t theme-border text-xs font-semibold">
+            <a href="https://github.com/amisadaimodesto/apropriarCheque_python" target="_blank" class="text-sky-500 hover:underline">Ver no GitHub &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Gerador Cobranças -->
+        <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/15 text-rose-500">Automação & BI</span>
+              <span class="text-[11px] theme-muted font-mono">Python + HTML</span>
+            </div>
+            <h3 class="text-base font-bold theme-heading">Gerador de Cobranças & Relatórios HTML</h3>
+            <p class="text-xs theme-muted leading-relaxed">
+              Aplicação em Python para automatização de réguas de cobrança financeira e geração dinâmica de relatórios gerenciais responsivos em HTML.
+            </p>
+          </div>
+          <div class="pt-2 border-t theme-border text-xs font-semibold">
+            <a href="https://github.com/amisadaimodesto/gerador-cobranca-whatsapp" target="_blank" class="text-sky-500 hover:underline">Ver no GitHub &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stack Técnica -->
+    <section class="glass-card rounded-2xl p-6 space-y-6">
+      <div>
+        <h2 class="text-xl font-bold theme-heading">🛠️ Stack Técnica & Ferramentas</h2>
+        <p class="text-xs theme-muted">Ecossistema técnico dividido por domínio de atuação.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="sub-card rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-sky-500">Engenharia de Dados, Big Data & Cloud</h3>
+          <div class="flex flex-wrap gap-2">
+            <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+            <img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL" />
+            <img src="https://img.shields.io/badge/Apache_Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark" />
+            <img src="https://img.shields.io/badge/Spark_SQL-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="Spark SQL" />
+            <img src="https://img.shields.io/badge/GraphFrames-2E7D32?style=for-the-badge&logo=apachespark&logoColor=white" alt="GraphFrames" />
+            <img src="https://img.shields.io/badge/Spark_MLlib-1565C0?style=for-the-badge&logo=apachespark&logoColor=white" alt="Spark MLlib" />
+            <img src="https://img.shields.io/badge/Delta_Lake-00ADD8?style=for-the-badge&logo=databricks&logoColor=white" alt="Delta Lake" />
+            <img src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge&logo=dbt&logoColor=white" alt="dbt" />
+            <img src="https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black" alt="DuckDB" />
+            <img src="https://img.shields.io/badge/Polars-CD792C?style=for-the-badge&logo=polars&logoColor=white" alt="Polars" />
+            <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white" alt="AWS" />
+            <img src="https://img.shields.io/badge/BigQuery-669DF6?style=for-the-badge&logo=googlebigquery&logoColor=white" alt="BigQuery" />
+            <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+          </div>
+        </div>
+
+        <div class="sub-card rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-emerald-500">QA Automation, GenAI, Analytics & BI</h3>
+          <div class="flex flex-wrap gap-2">
+            <img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+            <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
+            <img src="https://img.shields.io/badge/Allure_Report-FF5722?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Allure Report" />
+            <img src="https://img.shields.io/badge/Gemini_GenAI-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini GenAI" />
+            <img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI" />
+            <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
+            <img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white" alt="R" />
+            <img src="https://img.shields.io/badge/API_RESTful-005571?style=for-the-badge&logo=fastapi&logoColor=white" alt="API RESTful" />
+            <img src="https://img.shields.io/badge/VBA_Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="VBA Excel" />
+            <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+          </div>
+        </div>
+
+        <div class="sub-card rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-purple-500">Sistemas, Ambientes Híbridos & Web</h3>
+          <div class="flex flex-wrap gap-2">
+            <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
+            <img src="https://img.shields.io/badge/WSL2-4EAA25?style=for-the-badge&logo=linux&logoColor=white" alt="WSL2" />
+            <img src="https://img.shields.io/badge/Shell_Script-121011?style=for-the-badge&logo=gnubash&logoColor=white" alt="Shell Script" />
+            <img src="https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Server" />
+            <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+            <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+            <img src="https://img.shields.io/badge/HTML5_%2F_JS-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5 e JavaScript" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formação & Foco Atual -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold theme-heading">🎓 Formação Acadêmica & Extensões</h2>
+        <ul class="space-y-2.5 text-xs md:text-sm theme-muted">
+          <li>• <strong class="theme-heading">Pós-graduação em Gestão de Big Data e Business Analytics</strong> — Senac EAD</li>
+          <li>• <strong class="theme-heading">Graduação em Análise e Desenvolvimento de Sistemas</strong> — Universidade Católica de Brasília (UCB)</li>
+          <li>• <strong class="theme-heading">Bacharelado em Ciências Contábeis</strong></li>
+          <li>• <strong class="theme-heading">Extensão em Engenharia e Construção de Sistemas de Software</strong> — IFSP</li>
+          <li>• <strong class="theme-heading">Extensão em Introdução à Inteligência Artificial em Python</strong> — IFSP</li>
+          <li>• <strong class="theme-heading">Extensão em Administração de Redes Linux</strong> — IFSP</li>
+          <li>• <strong class="theme-heading">Windows Server 2016: Active Directory</strong> — IFRS</li>
+        </ul>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+        <div class="space-y-4">
+          <h2 class="text-lg font-bold theme-heading">🎯 Foco Atual & Direcionamento</h2>
+          <ul class="space-y-2.5 text-xs md:text-sm theme-muted">
+            <li>• Arquitetura de dados moderna, pipelines ETL/ELT idempotentes e modelagem dimensional (<strong class="theme-heading">SCD Type 2</strong>)</li>
+            <li>• Engenharia de Qualidade (<strong class="theme-heading">Data QA & Testes E2E</strong>) com Playwright, Pytest e Allure Report</li>
+            <li>• <strong class="theme-heading">Engenharia analítica em nuvem (AWS)</strong> e automação de processos financeiros & FP&A</li>
+            <li>• Integração de <strong class="theme-heading">LLMs (Structured Outputs) e Análise de Grafos</strong> em pipelines produtivos</li>
+          </ul>
+        </div>
+        <div class="sub-card rounded-xl p-4 text-xs theme-muted">
+          Construindo pontes entre <strong class="text-sky-500">Engenharia de Dados</strong>, <strong class="text-emerald-500">Qualidade de Software</strong> e <strong class="text-amber-500">Controladoria / FP&A</strong>.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let isLightMode = localStorage.getItem("portfolio-theme") === "light";
+    let scene, camera, renderer, controls, raycaster, mouse;
+    let interactiveNodes = [];
+    let rotatingMeshes = [];
+    let packets = [];
+    let routes = [];
+    let gridHelper = null;
+
+    const PIPELINE_NODES = [
+      {
+        id: "sources",
+        label: "1. Fontes & Ingestão",
+        x: -11, y: 1.2, z: 0,
+        color: 0x0ea5e9,
+        shape: "cubes",
+        title: "Ingestão Multi-Fonte & APIs",
+        desc: "Coleta automatizada via Python, APIs RESTful, SQL, ERPs contábeis e logs operacionais.",
+        stack: "Python • SQL • API REST • SeaweedFS S3"
+      },
+      {
+        id: "bronze",
+        label: "2. Camada Bronze",
+        x: -5.5, y: 1.4, z: -2.2,
+        color: 0xd97706,
+        shape: "cylinder",
+        title: "Camada Bronze (Raw Immutable)",
+        desc: "Armazenamento colunar particionado (Hive dt=YYYY-MM-DD) preservando linhagem e dados brutos.",
+        stack: "Parquet • Delta Lake • S3 Object Storage"
+      },
+      {
+        id: "qa",
+        label: "3. Data QA Gate",
+        x: -1.5, y: 2.5, z: 2.4,
+        color: 0x10b981,
+        shape: "torus",
+        title: "Data QA & Observabilidade",
+        desc: "Validação de contratos de dados (schema checks), integridade referencial e testes E2E automatizados.",
+        stack: "Playwright • Pytest • Allure Report • Pydantic"
+      },
+      {
+        id: "silver",
+        label: "4. Silver & Gold DW",
+        x: 3.5, y: 1.6, z: -1.6,
+        color: 0x38bdf8,
+        shape: "octa",
+        title: "Transformação & Modelagem Dimensional",
+        desc: "Processamento vetorial e distribuído com Star Schema, SCD Type 2 e Data Marts executivos.",
+        stack: "PySpark • Polars • DuckDB • dbt • BigQuery"
+      },
+      {
+        id: "llm",
+        label: "5. GenAI, Grafos & BI",
+        x: 10.5, y: 1.8, z: 0.4,
+        color: 0xa855f7,
+        shape: "icosa",
+        title: "LLMs, Grafos & Inteligência Analítica",
+        desc: "Classificação semântica via LLM, centralidade PageRank, ML preditivo e dashboards executivos.",
+        stack: "Gemini GenAI • GraphFrames • NetworkX • MLlib • Power BI"
+      }
+    ];
+
+    function applyTheme(light) {
+      isLightMode = light;
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      const label = document.getElementById("theme-label");
+
+      if (light) {
+        html.classList.add("light");
+        icon.textContent = "🌙";
+        label.textContent = "Dark Mode";
+        localStorage.setItem("portfolio-theme", "light");
+      } else {
+        html.classList.remove("light");
+        icon.textContent = "☀️";
+        label.textContent = "Light Mode";
+        localStorage.setItem("portfolio-theme", "dark");
+      }
+
+      if (scene) {
+        scene.fog.color.setHex(light ? 0xe2e8f0 : 0x050914);
+        if (gridHelper) scene.remove(gridHelper);
+        gridHelper = new THREE.GridHelper(
+          42,
+          28,
+          light ? 0x94a3b8 : 0x1e293b,
+          light ? 0xcbd5e1 : 0x0f172a
+        );
+        scene.add(gridHelper);
+      }
+    }
+
+    function init3D() {
+      const container = document.getElementById("etl-stage");
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(isLightMode ? 0xe2e8f0 : 0x050914, 0.018);
+
+      camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 150);
+      camera.position.set(0, 11.5, 21.5);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2.1;
+      controls.minDistance = 8;
+      controls.maxDistance = 42;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      const pLight1 = new THREE.PointLight(0x38bdf8, 1.4, 50);
+      pLight1.position.set(-8, 12, 10);
+      scene.add(pLight1);
+
+      const pLight2 = new THREE.PointLight(0xa855f7, 1.4, 50);
+      pLight2.position.set(10, 12, -8);
+      scene.add(pLight2);
+
+      gridHelper = new THREE.GridHelper(
+        42,
+        28,
+        isLightMode ? 0x94a3b8 : 0x1e293b,
+        isLightMode ? 0xcbd5e1 : 0x0f172a
+      );
+      scene.add(gridHelper);
+
+      const nodePositions = {};
+
+      PIPELINE_NODES.forEach(node => {
+        const group = new THREE.Group();
+        group.position.set(node.x, node.y, node.z);
+
+        let mainMesh;
+        const mat = new THREE.MeshPhongMaterial({
+          color: node.color,
+          emissive: node.color,
+          emissiveIntensity: 0.28,
+          shininess: 90,
+          transparent: true,
+          opacity: 0.92
+        });
+
+        if (node.shape === "cubes") {
+          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), mat);
+          const sub1 = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), mat);
+          sub1.position.set(-1.1, -0.5, 1.1);
+          const sub2 = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), mat);
+          sub2.position.set(0.9, 0.7, -1.1);
+          group.add(sub1, sub2);
+        } else if (node.shape === "cylinder") {
+          mainMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 2.2, 24), mat);
+        } else if (node.shape === "torus") {
+          mainMesh = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.34, 16, 36), mat);
+          const core = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.7, 0),
+            new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true })
+          );
+          group.add(core);
+        } else if (node.shape === "octa") {
+          mainMesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.6, 0), mat);
+        } else {
+          mainMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 1), mat);
+          const wire = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(2.15, 1),
+            new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true, transparent: true, opacity: 0.35 })
+          );
+          group.add(wire);
+        }
+
+        group.add(mainMesh);
+        rotatingMeshes.push({ mesh: mainMesh, speedY: 0.008, speedX: node.shape === "torus" ? 0.01 : 0.002 });
+
+        // Base pedestal
+        const ringGeo = new THREE.RingGeometry(1.4, 1.75, 32);
+        ringGeo.rotateX(-Math.PI / 2);
+        const ring = new THREE.Mesh(
+          ringGeo,
+          new THREE.MeshBasicMaterial({ color: node.color, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+        );
+        ring.position.set(node.x, 0.04, node.z);
+        scene.add(ring);
+
+        mainMesh.userData.html = `
+          <div class="font-bold text-sky-500 mb-1">${node.title}</div>
+          <div class="mb-1.5 leading-snug">${node.desc}</div>
+          <div class="text-[11px] font-mono text-emerald-500">${node.stack}</div>
+        `;
+        interactiveNodes.push(mainMesh);
+        scene.add(group);
+        nodePositions[node.id] = new THREE.Vector3(node.x, node.y, node.z);
+      });
+
+      // Conexões do pipeline ETL + QA + LLM
+      const edges = [
+        ["sources", "bronze", 0x0ea5e9],
+        ["bronze", "qa", 0x10b981],
+        ["bronze", "silver", 0xf59e0b],
+        ["qa", "silver", 0x10b981],
+        ["silver", "llm", 0xa855f7]
+      ];
+
+      edges.forEach(([fromId, toId, colorHex], idx) => {
+        const p0 = nodePositions[fromId];
+        const p2 = nodePositions[toId];
+        const mid = new THREE.Vector3((p0.x + p2.x) / 2, Math.max(p0.y, p2.y) + 1.1, (p0.z + p2.z) / 2);
+        const curve = new THREE.QuadraticBezierCurve3(p0, mid, p2);
+        const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
+        const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.7 }));
+        scene.add(line);
+        routes.push({ curve, color: colorHex });
+
+        // Pacotes contínuos fluindo no pipeline
+        for (let i = 0; i < 3; i++) {
+          spawnPacket(curve, colorHex, (i * 0.33 + idx * 0.12) % 1, 0.0045);
+        }
+      });
+
+      raycaster = new THREE.Raycaster();
+      mouse = new THREE.Vector2();
+
+      container.addEventListener("mousemove", (e) => {
+        const rect = container.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        updateTooltip(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      animate();
+    }
+
+    function spawnPacket(curve, colorHex, initialT, speed, temporary = false) {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(temporary ? 0.22 : 0.16, 10, 10),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
+      scene.add(mesh);
+      packets.push({ mesh, curve, t: initialT, speed, temporary });
+    }
+
+    function triggerEtlBurst() {
+      routes.forEach((r, idx) => {
+        for (let i = 0; i < 4; i++) {
+          spawnPacket(r.curve, 0x38bdf8, 0.0, 0.014 + i * 0.002 + idx * 0.001, true);
+        }
+      });
+    }
+
+    function updateTooltip(x, y) {
+      const tooltip = document.getElementById("tooltip");
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(interactiveNodes);
+      if (hits.length > 0 && hits[0].object.userData.html) {
+        tooltip.innerHTML = hits[0].object.userData.html;
+        tooltip.style.display = "block";
+        tooltip.style.left = `${Math.min(x + 16, 460)}px`;
+        tooltip.style.top = `${Math.max(y - 12, 12)}px`;
+      } else {
+        tooltip.style.display = "none";
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      rotatingMeshes.forEach(item => {
+        item.mesh.rotation.y += item.speedY;
+        item.mesh.rotation.x += item.speedX;
+      });
+
+      for (let i = packets.length - 1; i >= 0; i--) {
+        const p = packets[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          if (p.temporary) {
+            scene.remove(p.mesh);
+            packets.splice(i, 1);
+            continue;
+          } else {
+            p.t = 0;
+          }
+        }
+        p.mesh.position.copy(p.curve.getPoint(p.t));
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    applyTheme(isLightMode);
+    init3D();
+
+    document.getElementById("theme-toggle").addEventListener("click", () => applyTheme(!isLightMode));
+    document.getElementById("burst-etl").addEventListener("click", triggerEtlBurst);
+  </script>
+</body>
+</html>
