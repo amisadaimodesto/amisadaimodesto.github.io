@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amisadai Modesto | Data Engineering, Lakehouse, QA & GenAI Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <style>
     :root {
-      --bg-page: #050914;
+      --bg-page: #060b14;
       --text-main: #e2e8f0;
       --text-heading: #ffffff;
       --text-muted: #94a3b8;
       --border-main: #1e293b;
-      --card-bg: rgba(15, 23, 42, 0.78);
+      --card-bg: rgba(15, 23, 42, 0.82);
       --card-border: rgba(51, 65, 85, 0.72);
-      --sub-bg: rgba(15, 23, 42, 0.9);
-      --canvas-bg: radial-gradient(circle at center, #0f172a 0%, #03060d 100%);
-      --overlay-bg: rgba(2, 6, 23, 0.86);
+      --sub-bg: rgba(15, 23, 42, 0.92);
+      --diagram-bg: #09111e;
+      --zone-fill: rgba(15, 23, 42, 0.65);
+      --zone-stroke: #334155;
+      --node-fill: #0f172a;
+      --pipe-stroke: #334155;
       --tooltip-bg: rgba(15, 23, 42, 0.97);
     }
 
@@ -28,11 +29,14 @@
       --text-heading: #0f172a;
       --text-muted: #475569;
       --border-main: #cbd5e1;
-      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-bg: rgba(255, 255, 255, 0.94);
       --card-border: rgba(203, 213, 225, 0.95);
       --sub-bg: #f8fafc;
-      --canvas-bg: radial-gradient(circle at center, #ffffff 0%, #e2e8f0 100%);
-      --overlay-bg: rgba(255, 255, 255, 0.92);
+      --diagram-bg: #f8fafc;
+      --zone-fill: #ffffff;
+      --zone-stroke: #cbd5e1;
+      --node-fill: #ffffff;
+      --pipe-stroke: #94a3b8;
       --tooltip-bg: rgba(255, 255, 255, 0.98);
     }
 
@@ -64,14 +68,14 @@
       border: 1px solid var(--border-main);
     }
 
-    #etl-stage {
+    #diagram-wrap {
       position: relative;
       width: 100%;
-      height: 520px;
       border-radius: 1rem;
-      overflow: hidden;
+      overflow-x: auto;
       border: 1px solid var(--border-main);
-      background: var(--canvas-bg);
+      background-color: var(--diagram-bg);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     #tooltip {
@@ -79,19 +83,68 @@
       pointer-events: none;
       background: var(--tooltip-bg);
       color: var(--text-main);
-      border: 1px solid #38bdf8;
-      padding: 11px 14px;
+      border: 1px solid #0284c7;
+      padding: 10px 14px;
       border-radius: 8px;
       font-size: 12px;
       display: none;
       z-index: 30;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-      max-width: 310px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      max-width: 290px;
     }
 
-    .theme-overlay {
-      background: var(--overlay-bg);
-      border: 1px solid var(--border-main);
+    /* Animações SVG industriais */
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.35; transform: scale(0.96); }
+      50% { opacity: 0.9; transform: scale(1.04); }
+    }
+
+    .gear-cw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinCW 9s linear infinite;
+    }
+    .gear-ccw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinCCW 6.5s linear infinite;
+    }
+    .gear-fast-cw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinCW 2.2s linear infinite;
+    }
+    .gear-fast-ccw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinCCW 1.6s linear infinite;
+    }
+    .flow-pipe {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    .qa-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2.6s ease-in-out infinite;
+    }
+    .hover-module {
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+    .hover-module:hover {
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
     }
   </style>
 </head>
@@ -141,7 +194,7 @@
 
         <button id="burst-etl" type="button"
           class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold rounded-lg px-4 py-2.5 flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-lg shadow-sky-500/20">
-          ⚡ Injetar Lote na Planta ETL
+          ⚡ Acelerar Ciclo ETL + LLM
         </button>
 
         <div class="sub-card rounded-xl p-3.5 text-left lg:text-right max-w-[240px]">
@@ -152,30 +205,335 @@
       </div>
     </header>
 
-    <!-- Palco 3D Planta Industrial de Dados -->
+    <!-- Arquitetura 2D Vetorial Animada -->
     <section class="space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 class="text-lg font-bold theme-heading">Planta Industrial de Dados 3D — Linha de Produção ETL, Data QA & GenAI</h2>
-          <p class="text-xs theme-muted">Cada célula delimitada representa uma estação do pipeline industrial. Passe o cursor sobre as máquinas e módulos para inspecionar a interação.</p>
+          <h2 class="text-lg font-bold theme-heading">Arquitetura de Dados End-to-End — Fluxo ETL/ELT, Lakehouse, Data QA & GenAI</h2>
+          <p class="text-xs theme-muted">Diagrama interativo da minha stack: passe o cursor sobre cada bloco ou etapa para visualizar detalhes técnicos.</p>
         </div>
-        <span class="text-[11px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded self-start">
-          FACTORY LINE: ACTIVE • THROUGHPUT 100%
+        <span id="pipeline-status" class="text-[11px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded self-start">
+          PIPELINE ACTIVE • CONTRACT TESTS PASSING
         </span>
       </div>
 
-      <div id="etl-stage">
+      <div id="diagram-wrap" class="p-3 md:p-5">
         <div id="tooltip"></div>
-        <div class="absolute top-3 left-3 z-10 theme-overlay rounded-lg px-3.5 py-2.5 text-xs space-y-1.5 backdrop-blur-md">
-          <div class="font-bold theme-heading">Células da Linha Industrial 3D</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-sky-400 bg-sky-500/30 inline-block"></span> Célula 1: Ingestão Multi-Fonte (APIs, ERP, SQL, Logs &rarr; S3)</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-amber-400 bg-amber-500/30 inline-block"></span> Célula 2: Refinaria Medallion (Bronze &rarr; Silver &rarr; Gold)</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-emerald-400 bg-emerald-500/30 inline-block"></span> Célula 3: Pórtico Data QA (Scanner Laser & Quarentena)</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-purple-400 bg-purple-500/30 inline-block"></span> Célula 4: Reator GenAI, Grafos & BI (LLM + ML + Power BI)</div>
-        </div>
-        <div class="absolute bottom-3 right-3 z-10 text-[11px] theme-muted theme-overlay px-3 py-1 rounded backdrop-blur-md">
-          Arraste para orbitar • Scroll para zoom • Hover nas células industriais
-        </div>
+
+        <svg id="arch-svg" viewBox="0 0 1220 490" class="w-full min-w-[960px] h-auto select-none">
+          <defs>
+            <!-- Pontas de seta -->
+            <marker id="arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#14b8a6" />
+            </marker>
+            <marker id="arrow-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9" />
+            </marker>
+            <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7" />
+            </marker>
+
+            <!-- Caminhos para partículas animadas -->
+            <path id="path-src-1" d="M 155 110 C 210 110, 225 235, 275 235" />
+            <path id="path-src-2" d="M 155 195 C 205 195, 225 235, 275 235" />
+            <path id="path-src-3" d="M 155 280 C 205 280, 225 235, 275 235" />
+            <path id="path-src-4" d="M 155 365 C 210 365, 225 235, 275 235" />
+            <path id="path-loader-etl" d="M 355 235 L 430 235" />
+            <path id="path-etl-lake" d="M 595 235 L 675 235" />
+            <path id="path-lake-bi" d="M 960 215 C 1005 215, 1015 140, 1060 140" />
+            <path id="path-lake-ai" d="M 960 255 C 1005 255, 1015 335, 1060 335" />
+          </defs>
+
+          <!-- =============================================================== -->
+          <!-- ZONA 1: DATASOURCES & INGESTION (Borda tracejada)               -->
+          <!-- =============================================================== -->
+          <rect x="14" y="20" width="365" height="450" rx="16"
+                fill="var(--zone-fill)" stroke="var(--zone-stroke)" stroke-width="1.5" stroke-dasharray="6 5" />
+          <text x="196" y="48" text-anchor="middle" fill="#0ea5e9" font-size="13" font-weight="700" letter-spacing="1.2">
+            DATASOURCES &amp; INGESTION
+          </text>
+
+          <!-- Conexões curvas das fontes para o Data Loader -->
+          <use href="#path-src-1" fill="none" stroke="#0ea5e9" stroke-width="2" class="flow-pipe" opacity="0.65" />
+          <use href="#path-src-2" fill="none" stroke="#0ea5e9" stroke-width="2" class="flow-pipe" opacity="0.65" />
+          <use href="#path-src-3" fill="none" stroke="#0ea5e9" stroke-width="2" class="flow-pipe" opacity="0.65" />
+          <use href="#path-src-4" fill="none" stroke="#0ea5e9" stroke-width="2" class="flow-pipe" opacity="0.65" />
+
+          <!-- Partículas fluindo das fontes para o Data Loader -->
+          <circle r="4.5" fill="#38bdf8">
+            <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#path-src-1" /></animateMotion>
+          </circle>
+          <circle r="4.5" fill="#38bdf8">
+            <animateMotion dur="2.5s" begin="0.6s" repeatCount="indefinite"><mpath href="#path-src-2" /></animateMotion>
+          </circle>
+          <circle r="4.5" fill="#38bdf8">
+            <animateMotion dur="2.3s" begin="1.1s" repeatCount="indefinite"><mpath href="#path-src-3" /></animateMotion>
+          </circle>
+          <circle r="4.5" fill="#38bdf8">
+            <animateMotion dur="2.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#path-src-4" /></animateMotion>
+          </circle>
+
+          <!-- Fonte 1: APIs RESTful & Web -->
+          <g class="hover-module" data-title="APIs RESTful &amp; Serviços Web" data-desc="Extração assíncrona via Python (Requests/HTTPX) com paginação, retry e controle de rate limit." data-stack="Python • FastAPI • JSON / XML">
+            <circle cx="95" cy="110" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
+            <circle cx="95" cy="110" r="39" fill="none" stroke="#0ea5e9" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
+            <!-- Ícone API / Nuvem -->
+            <path d="M82 116h24a6 6 0 0 0 1-11.9 9 9 0 0 0-17.3-2.6A7 7 0 0 0 82 116z" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <text x="95" y="160" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">APIs RESTful</text>
+          </g>
+
+          <!-- Fonte 2: Databases SQL & NoSQL -->
+          <g class="hover-module" data-title="Bancos Relacionais &amp; NoSQL" data-desc="Leitura incremental de tabelas transacionais, CDC e coleções documentais." data-stack="PostgreSQL • SQL Server • MongoDB">
+            <circle cx="95" cy="195" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
+            <!-- Ícone Cilindro DB -->
+            <ellipse cx="95" cy="184" rx="13" ry="5" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <path d="M82 184v18c0 2.8 5.8 5 13 5s13-2.2 13-5v-18" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <path d="M82 193c0 2.8 5.8 5 13 5s13-2.2 13-5" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+            <text x="95" y="245" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">SQL &amp; MongoDB</text>
+          </g>
+
+          <!-- Fonte 3: ERP, Contábil & Planilhas -->
+          <g class="hover-module" data-title="Sistemas Legados, ERP &amp; FP&amp;A" data-desc="Consolidação de relatórios fiscais, CT-e, notas fiscais, rateios e planilhas operacionais." data-stack="ERP • Excel VBA • OpenPyXL • CSV">
+            <circle cx="95" cy="280" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
+            <!-- Ícone Planilha / Documento -->
+            <rect x="83" y="267" width="24" height="26" rx="3" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <line x1="83" y1="275" x2="107" y2="275" stroke="#38bdf8" stroke-width="1.8" />
+            <line x1="92" y1="275" x2="92" y2="293" stroke="#38bdf8" stroke-width="1.8" />
+            <line x1="83" y1="284" x2="107" y2="284" stroke="#38bdf8" stroke-width="1.8" />
+            <text x="95" y="330" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">ERP &amp; Arquivos</text>
+          </g>
+
+          <!-- Fonte 4: Cloud Storage & Logs -->
+          <g class="hover-module" data-title="Cloud Object Storage &amp; Logs" data-desc="Ingestão de eventos operacionais, telemetria GPS, WMS e arquivos brutos em buckets S3." data-stack="AWS S3 • SeaweedFS • Linux Logs">
+            <circle cx="95" cy="365" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
+            <!-- Ícone Bucket / Storage -->
+            <path d="M83 356h24l-3 19H86l-3-19z" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <path d="M87 356c0-4 16-4 16 0" fill="none" stroke="#38bdf8" stroke-width="1.8" />
+            <text x="95" y="415" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">AWS S3 / Logs</text>
+          </g>
+
+          <!-- Data Loader Hub (Python / Polars) -->
+          <g class="hover-module" data-title="Data Loaders (Ingestão Padronizada)" data-desc="Orquestração de carga idempotente com validação inicial de contratos e conversão colunar." data-stack="Python • Polars • Shell • Docker">
+            <circle cx="315" cy="235" r="42" fill="var(--node-fill)" stroke="#14b8a6" stroke-width="2.5" />
+            <circle cx="315" cy="235" r="48" fill="none" stroke="#14b8a6" stroke-width="1.2" stroke-dasharray="5 4" class="gear-cw" />
+            <!-- Ícone Roteador / Multiplex -->
+            <line x1="297" y1="224" x2="325" y2="224" stroke="#14b8a6" stroke-width="2.2" />
+            <line x1="297" y1="235" x2="331" y2="235" stroke="#14b8a6" stroke-width="2.2" />
+            <line x1="297" y1="246" x2="325" y2="246" stroke="#14b8a6" stroke-width="2.2" />
+            <circle cx="328" cy="224" r="3.5" fill="#14b8a6" />
+            <circle cx="333" cy="235" r="3.5" fill="#38bdf8" />
+            <circle cx="328" cy="246" r="3.5" fill="#14b8a6" />
+            <text x="315" y="298" text-anchor="middle" fill="var(--text-heading)" font-size="12" font-weight="700">Data Loaders</text>
+            <text x="315" y="314" text-anchor="middle" fill="#14b8a6" font-size="10" font-weight="600">Python • Polars</text>
+          </g>
+
+          <!-- Conexão Data Loader -> ETL/ELT -->
+          <line x1="363" y1="235" x2="424" y2="235" stroke="#14b8a6" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+          <circle r="4.5" fill="#14b8a6">
+            <animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#path-loader-etl" /></animateMotion>
+          </circle>
+
+          <!-- =============================================================== -->
+          <!-- ZONA 2: ETL / ELT & DATA QA ENGINE (Engrenagens Girando!)       -->
+          <!-- =============================================================== -->
+          <rect x="398" y="20" width="225" height="450" rx="16"
+                fill="var(--zone-fill)" stroke="var(--zone-stroke)" stroke-width="1.5" />
+          <text x="510" y="48" text-anchor="middle" fill="#14b8a6" font-size="13" font-weight="700" letter-spacing="1.2">
+            ETL / ELT &amp; DATA QA
+          </text>
+
+          <!-- Círculo Principal com 2 Engrenagens Engrenadas -->
+          <g class="hover-module" data-title="Motor de Transformação Distribuída &amp; Vetorial" data-desc="Processamento pesado, joins relacionais, Window Functions, limpeza e regras de negócio." data-stack="PySpark • Spark SQL • Polars • dbt">
+            <circle cx="510" cy="205" r="76" fill="#0d9488" />
+            <circle cx="510" cy="205" r="82" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 4" />
+
+            <!-- Engrenagem Grande (Gira Sentido Horário) -->
+            <g id="gear-big" class="gear-cw">
+              <circle cx="492" cy="196" r="26" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="8 6.5" />
+              <circle cx="492" cy="196" r="20" fill="#0d9488" stroke="#ffffff" stroke-width="3.5" />
+              <circle cx="492" cy="196" r="8" fill="#ffffff" />
+            </g>
+
+            <!-- Engrenagem Menor Engrenada (Gira Sentido Anti-Horário) -->
+            <g id="gear-small" class="gear-ccw">
+              <circle cx="536" cy="222" r="17" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="6 5.2" />
+              <circle cx="536" cy="222" r="12.5" fill="#0d9488" stroke="#ffffff" stroke-width="3" />
+              <circle cx="536" cy="222" r="5" fill="#ffffff" />
+            </g>
+
+            <text x="510" y="308" text-anchor="middle" fill="var(--text-heading)" font-size="12" font-weight="700">
+              PySpark • SQL • dbt
+            </text>
+          </g>
+
+          <!-- Bloco Data QA & Observabilidade abaixo das engrenagens -->
+          <g class="hover-module" data-title="Data QA Gate &amp; Testes Automatizados" data-desc="Validação de contratos de schema, integridade referencial, testes E2E e relatórios de auditoria." data-stack="Playwright • Pytest • Allure Report">
+            <rect x="424" y="342" width="172" height="96" rx="12" fill="var(--node-fill)" stroke="#10b981" stroke-width="1.8" />
+            <circle cx="456" cy="380" r="16" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2" class="qa-pulse" />
+            <!-- Checkmark QA -->
+            <path d="M449 380 l5 5 l10 -11" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="482" y="375" fill="var(--text-heading)" font-size="11.5" font-weight="700">Data QA Gate</text>
+            <text x="482" y="391" fill="#10b981" font-size="10" font-weight="600">Playwright • Pytest</text>
+            <text x="510" y="422" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">Schema Checks &amp; Allure</text>
+            <!-- Linha ligando Engrenagens ao QA Gate -->
+            <line x1="510" y1="287" x2="510" y2="342" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3" />
+          </g>
+
+          <!-- Conexão ETL/ELT -> Data Lakehouse -->
+          <line x1="595" y1="235" x2="668" y2="235" stroke="#14b8a6" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+          <circle r="4.5" fill="#f59e0b">
+            <animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#path-etl-lake" /></animateMotion>
+          </circle>
+
+          <!-- =============================================================== -->
+          <!-- ZONA 3: DATA LAKEHOUSE & WAREHOUSE (Medallion + Governança)     -->
+          <!-- =============================================================== -->
+          <rect x="642" y="20" width="335" height="450" rx="16"
+                fill="var(--zone-fill)" stroke="var(--zone-stroke)" stroke-width="1.5" />
+          <text x="809" y="48" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700" letter-spacing="1.2">
+            DATA LAKEHOUSE &amp; DW
+          </text>
+
+          <!-- Sub-caixa Superior: Camadas Medallion (Raw / Trusted / Service) -->
+          <rect x="662" y="72" width="295" height="225" rx="14"
+                fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4" />
+
+          <!-- Camada 1: Raw Data (Bronze) -->
+          <g class="hover-module" data-title="Camada Bronze (Raw Data)" data-desc="Dados brutos imutáveis em formato colunar particionado por data (Hive Partitioning)." data-stack="Parquet • Delta Lake • AWS S3">
+            <rect x="676" y="102" width="82" height="135" rx="10" fill="var(--node-fill)" stroke="#d97706" stroke-width="1.8" />
+            <!-- Cilindro Bronze -->
+            <ellipse cx="717" cy="134" rx="18" ry="6" fill="none" stroke="#f59e0b" stroke-width="2" />
+            <path d="M699 134v28c0 3.3 8 6 18 6s18-2.7 18-6v-28" fill="none" stroke="#f59e0b" stroke-width="2" />
+            <path d="M699 148c0 3.3 8 6 18 6s18-2.7 18-6" fill="none" stroke="#f59e0b" stroke-width="1.8" />
+            <text x="717" y="192" text-anchor="middle" fill="var(--text-heading)" font-size="11" font-weight="700">Raw Data</text>
+            <text x="717" y="208" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="600">Bronze</text>
+            <text x="717" y="223" text-anchor="middle" fill="var(--text-muted)" font-size="9">Parquet / Delta</text>
+          </g>
+
+          <!-- Seta interna Bronze -> Silver -->
+          <line x1="758" y1="168" x2="768" y2="168" stroke="#f59e0b" stroke-width="2" />
+
+          <!-- Camada 2: Trusted Data (Silver) -->
+          <g class="hover-module" data-title="Camada Silver (Trusted Data)" data-desc="Dados higienizados, tipados, deduplicados e enriquecidos com regras fiscais e operacionais." data-stack="DuckDB • Polars • Spark SQL">
+            <rect x="769" y="102" width="82" height="135" rx="10" fill="var(--node-fill)" stroke="#38bdf8" stroke-width="1.8" />
+            <!-- Ícone Cérebro / Processamento Estruturado -->
+            <circle cx="810" cy="148" r="18" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <path d="M802 148h16M810 140v16" stroke="#38bdf8" stroke-width="2" />
+            <circle cx="792" cy="142" r="2.5" fill="#38bdf8" />
+            <circle cx="828" cy="142" r="2.5" fill="#38bdf8" />
+            <circle cx="792" cy="154" r="2.5" fill="#38bdf8" />
+            <circle cx="828" cy="154" r="2.5" fill="#38bdf8" />
+            <text x="810" y="192" text-anchor="middle" fill="var(--text-heading)" font-size="11" font-weight="700">Trusted</text>
+            <text x="810" y="208" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="600">Silver</text>
+            <text x="810" y="223" text-anchor="middle" fill="var(--text-muted)" font-size="9">DuckDB / Spark</text>
+          </g>
+
+          <!-- Seta interna Silver -> Gold -->
+          <line x1="851" y1="168" x2="861" y2="168" stroke="#38bdf8" stroke-width="2" />
+
+          <!-- Camada 3: Service Data (Gold Star Schema) -->
+          <g class="hover-module" data-title="Camada Gold (Service Data &amp; DW)" data-desc="Modelagem dimensional (Star Schema &amp; SCD Type 2) e Data Marts otimizados para consumo analítico." data-stack="Google BigQuery • Star Schema • SCD2">
+            <rect x="862" y="102" width="82" height="135" rx="10" fill="var(--node-fill)" stroke="#10b981" stroke-width="1.8" />
+            <!-- Ícone Estrela / Data Mart -->
+            <polygon points="903,131 908,142 920,143 911,151 914,163 903,157 892,163 895,151 886,143 898,142"
+                     fill="none" stroke="#10b981" stroke-width="2" />
+            <text x="903" y="192" text-anchor="middle" fill="var(--text-heading)" font-size="11" font-weight="700">Service</text>
+            <text x="903" y="208" text-anchor="middle" fill="#10b981" font-size="9.5" font-weight="600">Gold DW</text>
+            <text x="903" y="223" text-anchor="middle" fill="var(--text-muted)" font-size="9">BigQuery / Marts</text>
+          </g>
+
+          <!-- Pill inferior dentro da caixa Medallion -->
+          <text x="809" y="274" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">
+            Delta Lake • Parquet • DuckDB • BigQuery
+          </text>
+
+          <!-- Sub-caixa Inferior: Governança, Catálogo & Linhagem (estilo Semantix) -->
+          <g class="hover-module" data-title="Governança, Catálogo &amp; Data Lineage" data-desc="Rastreabilidade ponta a ponta entre origem e consumo, metadados e versionamento de tabelas." data-stack="Data Catalog • Lineage • SCD Type 2">
+            <rect x="662" y="316" width="295" height="122" rx="14"
+                  fill="var(--node-fill)" stroke="var(--zone-stroke)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+            <!-- Item 1: Catalog -->
+            <rect x="688" y="336" width="38" height="32" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.8" />
+            <line x1="688" y1="345" x2="726" y2="345" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="707" y="388" text-anchor="middle" fill="var(--text-heading)" font-size="10.5" font-weight="600">Catalog</text>
+
+            <!-- Item 2: Discovery / Audit -->
+            <circle cx="806" cy="350" r="12" fill="none" stroke="#94a3b8" stroke-width="1.8" />
+            <line x1="815" y1="359" x2="824" y2="368" stroke="#94a3b8" stroke-width="2" />
+            <text x="809" y="388" text-anchor="middle" fill="var(--text-heading)" font-size="10.5" font-weight="600">Audit &amp; QA</text>
+
+            <!-- Item 3: Lineage -->
+            <circle cx="894" cy="352" r="4.5" fill="#38bdf8" />
+            <circle cx="914" cy="340" r="4.5" fill="#10b981" />
+            <circle cx="914" cy="364" r="4.5" fill="#a855f7" />
+            <line x1="898" y1="350" x2="910" y2="342" stroke="#94a3b8" stroke-width="1.6" />
+            <line x1="898" y1="354" x2="910" y2="362" stroke="#94a3b8" stroke-width="1.6" />
+            <text x="907" y="388" text-anchor="middle" fill="var(--text-heading)" font-size="10.5" font-weight="600">Lineage</text>
+
+            <text x="809" y="420" text-anchor="middle" fill="var(--text-muted)" font-size="10">
+              Observabilidade • Contratos • Reprodutibilidade
+            </text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- ZONA 4: ANALYTICS, BI & GENAI / ML STORE (Saída bifurcada)      -->
+          <!-- =============================================================== -->
+          <rect x="1002" y="20" width="204" height="450" rx="16"
+                fill="var(--zone-fill)" stroke="var(--zone-stroke)" stroke-width="1.5" stroke-dasharray="6 5" />
+          <text x="1104" y="48" text-anchor="middle" fill="#a855f7" font-size="13" font-weight="700" letter-spacing="1.2">
+            ANALYTICS &amp; AI
+          </text>
+
+          <!-- Conexões curvas saindo do Data Lakehouse para BI e AI -->
+          <use href="#path-lake-bi" fill="none" stroke="#0ea5e9" stroke-width="2.2" marker-end="url(#arrow-sky)" />
+          <use href="#path-lake-ai" fill="none" stroke="#a855f7" stroke-width="2.2" marker-end="url(#arrow-purple)" />
+
+          <circle r="4.5" fill="#38bdf8">
+            <animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#path-lake-bi" /></animateMotion>
+          </circle>
+          <circle r="4.5" fill="#c084fc">
+            <animateMotion dur="1.6s" begin="0.7s" repeatCount="indefinite"><mpath href="#path-lake-ai" /></animateMotion>
+          </circle>
+
+          <!-- Bloco Superior: Reporting, BI & FP&A -->
+          <g class="hover-module" data-title="Reporting, Business Intelligence &amp; FP&amp;A" data-desc="Dashboards executivos, DRE gerencial, auditoria fiscal, KPIs logísticos e automação financeira." data-stack="Power BI • DAX • Excel VBA • HTML Reports">
+            <rect x="1032" y="76" width="144" height="162" rx="14" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
+            <rect x="1064" y="96" width="80" height="68" rx="12" fill="#0284c7" />
+            <!-- Ícone Gráfico Pizza + Barras -->
+            <circle cx="1108" cy="124" r="14" fill="none" stroke="#ffffff" stroke-width="2.2" />
+            <path d="M1108 110v14h12" fill="none" stroke="#facc15" stroke-width="2.2" />
+            <line x1="1082" y1="115" x2="1089" y2="115" stroke="#ffffff" stroke-width="2.2" />
+            <line x1="1082" y1="123" x2="1089" y2="123" stroke="#ffffff" stroke-width="2.2" />
+            <line x1="1082" y1="131" x2="1089" y2="131" stroke="#ffffff" stroke-width="2.2" />
+            <circle cx="1086" cy="146" r="7" fill="none" stroke="#ffffff" stroke-width="1.8" />
+            <text x="1086" y="149.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">$</text>
+
+            <text x="1104" y="186" text-anchor="middle" fill="var(--text-heading)" font-size="11.5" font-weight="700">BI &amp; FP&amp;A</text>
+            <text x="1104" y="203" text-anchor="middle" fill="#0ea5e9" font-size="10" font-weight="600">Power BI • DAX</text>
+            <text x="1104" y="219" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">Executive Dashboards</text>
+          </g>
+
+          <!-- Bloco Inferior: GenAI, GraphFrames & ML -->
+          <g class="hover-module" data-title="GenAI, Graph Analytics &amp; Machine Learning" data-desc="Classificação semântica com LLMs (Structured Outputs), centralidade PageRank e modelos preditivos." data-stack="Gemini GenAI • GraphFrames • MLlib • TensorFlow">
+            <rect x="1032" y="264" width="144" height="174" rx="14" fill="var(--node-fill)" stroke="#a855f7" stroke-width="2" />
+            <rect x="1064" y="284" width="80" height="68" rx="12" fill="#7e22ce" />
+            <!-- Ícone Núcleo AI + Nós -->
+            <rect x="1089" y="303" width="30" height="30" rx="6" fill="none" stroke="#ffffff" stroke-width="2.2" />
+            <text x="1104" y="323" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">AI</text>
+            <circle cx="1077" cy="308" r="3" fill="#e9d5ff" />
+            <circle cx="1077" cy="328" r="3" fill="#e9d5ff" />
+            <circle cx="1131" cy="308" r="3" fill="#e9d5ff" />
+            <circle cx="1131" cy="328" r="3" fill="#e9d5ff" />
+            <line x1="1080" y1="308" x2="1089" y2="312" stroke="#e9d5ff" stroke-width="1.6" />
+            <line x1="1080" y1="328" x2="1089" y2="324" stroke="#e9d5ff" stroke-width="1.6" />
+            <line x1="1119" y1="312" x2="1128" y2="308" stroke="#e9d5ff" stroke-width="1.6" />
+            <line x1="1119" y1="324" x2="1128" y2="328" stroke="#e9d5ff" stroke-width="1.6" />
+
+            <text x="1104" y="374" text-anchor="middle" fill="var(--text-heading)" font-size="11.5" font-weight="700">GenAI &amp; ML Store</text>
+            <text x="1104" y="391" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="600">LLM • GraphFrames</text>
+            <text x="1104" y="407" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">MLlib • NetworkX • TF</text>
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -379,119 +737,6 @@
 
   <script>
     let isLightMode = localStorage.getItem("portfolio-theme") === "light";
-    let scene, camera, renderer, controls, raycaster, mouse;
-    let interactiveObjects = [];
-    let spinners = [];
-    let flowItems = [];
-    let cellEnclosures = [];
-    let laserScanner = null;
-    let gridHelper = null;
-
-    function createCellEnclosure(cx, cz, width, depth, colorHex, info) {
-      const group = new THREE.Group();
-
-      // Piso translúcido da célula
-      const floorGeo = new THREE.PlaneGeometry(width, depth);
-      floorGeo.rotateX(-Math.PI / 2);
-      const floorMat = new THREE.MeshBasicMaterial({
-        color: colorHex,
-        transparent: true,
-        opacity: isLightMode ? 0.12 : 0.08,
-        side: THREE.DoubleSide
-      });
-      const floor = new THREE.Mesh(floorGeo, floorMat);
-      floor.position.set(cx, 0.03, cz);
-      floor.userData.html = info.html;
-      interactiveObjects.push(floor);
-      group.add(floor);
-
-      // Borda luminosa perimetral (tubos baixos + postes de canto)
-      const hw = width / 2;
-      const hd = depth / 2;
-      const pts = [
-        new THREE.Vector3(cx - hw, 0.08, cz - hd),
-        new THREE.Vector3(cx + hw, 0.08, cz - hd),
-        new THREE.Vector3(cx + hw, 0.08, cz + hd),
-        new THREE.Vector3(cx - hw, 0.08, cz + hd),
-        new THREE.Vector3(cx - hw, 0.08, cz - hd)
-      ];
-      const borderGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      const borderLine = new THREE.Line(borderGeo, new THREE.LineBasicMaterial({ color: colorHex }));
-      group.add(borderLine);
-
-      // Moldura superior sutil (gaiola industrial aberta)
-      const hTop = 3.6;
-      const ptsTop = pts.map(p => new THREE.Vector3(p.x, hTop, p.z));
-      const topLine = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints(ptsTop),
-        new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.35 })
-      );
-      group.add(topLine);
-
-      // 4 pilares verticais de canto delimitando a célula
-      const corners = [
-        [cx - hw, cz - hd],
-        [cx + hw, cz - hd],
-        [cx + hw, cz + hd],
-        [cx - hw, cz + hd]
-      ];
-      corners.forEach(([px, pz]) => {
-        const post = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.05, 0.05, hTop, 8),
-          new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.5 })
-        );
-        post.position.set(px, hTop / 2, pz);
-        group.add(post);
-      });
-
-      scene.add(group);
-      cellEnclosures.push({ floorMat, borderLine, colorHex });
-    }
-
-    function createConveyor(x1, z1, x2, z2, y = 0.35, width = 1.1) {
-      const dx = x2 - x1;
-      const dz = z2 - z1;
-      const len = Math.sqrt(dx * dx + dz * dz);
-      const angle = Math.atan2(dz, dx);
-
-      const beltGroup = new THREE.Group();
-      beltGroup.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
-      beltGroup.rotation.y = -angle;
-
-      // Trilho metálico lateral
-      const frame = new THREE.Mesh(
-        new THREE.BoxGeometry(len, 0.16, width),
-        new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 60 })
-      );
-      beltGroup.add(frame);
-
-      // Roletes ao longo da esteira
-      const rollerCount = Math.max(4, Math.floor(len / 0.55));
-      const rollerMat = new THREE.MeshPhongMaterial({ color: 0x64748b });
-      for (let i = 0; i <= rollerCount; i++) {
-        const rx = -len / 2 + (len * i) / rollerCount;
-        const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, width * 0.92, 8), rollerMat);
-        roller.rotation.x = Math.PI / 2;
-        roller.position.set(rx, 0.09, 0);
-        beltGroup.add(roller);
-        spinners.push({ mesh: roller, axis: "z", speed: -0.06 });
-      }
-
-      scene.add(beltGroup);
-    }
-
-    function createPipe(p1, p2, colorHex, radius = 0.09) {
-      const curve = new THREE.LineCurve3(p1, p2);
-      const geo = new THREE.TubeGeometry(curve, 8, radius, 8, false);
-      const mat = new THREE.MeshPhongMaterial({
-        color: colorHex,
-        transparent: true,
-        opacity: 0.35,
-        shininess: 100
-      });
-      scene.add(new THREE.Mesh(geo, mat));
-      return curve;
-    }
 
     function applyTheme(light) {
       isLightMode = light;
@@ -510,405 +755,58 @@
         label.textContent = "Light Mode";
         localStorage.setItem("portfolio-theme", "dark");
       }
-
-      if (scene) {
-        scene.fog.color.setHex(light ? 0xe2e8f0 : 0x050914);
-        if (gridHelper) scene.remove(gridHelper);
-        gridHelper = new THREE.GridHelper(
-          54,
-          36,
-          light ? 0x94a3b8 : 0x1e293b,
-          light ? 0xcbd5e1 : 0x0f172a
-        );
-        scene.add(gridHelper);
-        cellEnclosures.forEach(c => {
-          c.floorMat.opacity = light ? 0.14 : 0.08;
-        });
-      }
-    }
-
-    function init3D() {
-      const container = document.getElementById("etl-stage");
-      scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(isLightMode ? 0xe2e8f0 : 0x050914, 0.013);
-
-      camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 180);
-      camera.position.set(0, 14.5, 25.5);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(renderer.domElement);
-
-      controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.06;
-      controls.maxPolarAngle = Math.PI / 2.08;
-      controls.minDistance = 10;
-      controls.maxDistance = 48;
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-      const dirLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
-      dirLight.position.set(12, 24, 15);
-      scene.add(dirLight);
-
-      gridHelper = new THREE.GridHelper(
-        54,
-        36,
-        isLightMode ? 0x94a3b8 : 0x1e293b,
-        isLightMode ? 0xcbd5e1 : 0x0f172a
-      );
-      scene.add(gridHelper);
-
-      // =========================================================================
-      // CÉLULA 1: INGESTÃO MULTI-FONTE (APIs, ERP, SQL, Logs -> Multiplexer S3)
-      // =========================================================================
-      const infoCell1 = {
-        html: `
-          <div class="font-bold text-sky-500 mb-1">Célula 1 — Ingestão Multi-Fonte</div>
-          <div class="mb-1.5">4 conectores paralelos (APIs REST, ERP Contábil, Bancos SQL e Logs) bombeiam eventos via dutos assíncronos para o Multiplexador Python/S3.</div>
-          <div class="text-[11px] font-mono text-sky-400">Python • FastAPI • SQL • SeaweedFS S3</div>
-        `
-      };
-      createCellEnclosure(-13.5, 0, 7.6, 7.4, 0x0ea5e9, infoCell1);
-
-      // Coletor Multiplexador Central da Célula 1
-      const muxMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.95, 1.15, 2.2, 16),
-        new THREE.MeshPhongMaterial({ color: 0x0284c7, emissive: 0x0ea5e9, emissiveIntensity: 0.25 })
-      );
-      muxMesh.position.set(-11.4, 1.2, 0);
-      muxMesh.userData.html = infoCell1.html;
-      interactiveObjects.push(muxMesh);
-      scene.add(muxMesh);
-
-      const sourceZ = [-2.5, -0.85, 0.85, 2.5];
-      const sourceLabels = ["API REST", "ERP Contábil", "Bancos SQL", "Logs / GPS"];
-      sourceZ.forEach((sz, idx) => {
-        const srcBox = new THREE.Mesh(
-          new THREE.BoxGeometry(0.95, 0.95, 0.95),
-          new THREE.MeshPhongMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.25 })
-        );
-        srcBox.position.set(-15.8, 0.8, sz);
-        srcBox.userData.html = `
-          <div class="font-bold text-sky-500">Fonte: ${sourceLabels[idx]}</div>
-          <div>Extração incremental e validação inicial de payload antes da gravação no bucket Bronze.</div>
-        `;
-        interactiveObjects.push(srcBox);
-        scene.add(srcBox);
-        spinners.push({ mesh: srcBox, axis: "y", speed: 0.012 + idx * 0.002 });
-
-        // Duto transparente conectando cada fonte ao Multiplexador
-        const pipeCurve = createPipe(
-          new THREE.Vector3(-15.3, 0.8, sz),
-          new THREE.Vector3(-11.6, 1.1, 0),
-          0x38bdf8,
-          0.08
-        );
-        spawnFlowItem(pipeCurve, 0x38bdf8, "sphere", 0.13, (idx * 0.25) % 1, 0.009);
-      });
-
-      // Esteira saindo da Célula 1 para a Célula 2 (Medallion)
-      createConveyor(-11.2, 0, -8.2, 0, 0.35, 1.0);
-
-      // =========================================================================
-      // CÉLULA 2: REFINARIA MEDALLION (Bronze -> Silver -> Gold)
-      // =========================================================================
-      const infoCell2 = {
-        html: `
-          <div class="font-bold text-amber-500 mb-1">Célula 2 — Refinaria Medallion Lakehouse</div>
-          <div class="mb-1.5">Linha contínua onde dados brutos (Bronze Parquet) são higienizados e enriquecidos (Silver PySpark/Polars) até virarem tabelas dimensionais (Gold dbt/DuckDB/BigQuery).</div>
-          <div class="text-[11px] font-mono text-amber-400">Parquet • Delta Lake • PySpark • Polars • dbt • DuckDB</div>
-        `
-      };
-      createCellEnclosure(-3.6, 0, 9.6, 7.4, 0xf59e0b, infoCell2);
-
-      // Esteira atravessando os 3 estágios Medallion
-      createConveyor(-8.2, 0, 1.2, 0, 0.35, 1.15);
-
-      const medallionStages = [
-        { x: -6.6, color: 0xb45309, name: "Estágio Bronze (Raw Parquet)", desc: "Dados imutáveis particionados por data (dt=YYYY-MM-DD)." },
-        { x: -3.6, color: 0x94a3b8, name: "Estágio Silver (Polars / PySpark)", desc: "Deduplicação, tipagem estrita, regras fiscais e joins." },
-        { x: -0.6, color: 0xf59e0b, name: "Estágio Gold (dbt / DuckDB / BigQuery)", desc: "Star Schema, SCD Type 2 e Data Marts prontos para consumo." }
-      ];
-
-      medallionStages.forEach((st, idx) => {
-        // Pórtico / Tambor de processamento sobre a esteira
-        const drum = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.95, 0.95, 1.6, 20),
-          new THREE.MeshPhongMaterial({
-            color: st.color,
-            emissive: st.color,
-            emissiveIntensity: 0.25,
-            transparent: true,
-            opacity: 0.88
-          })
-        );
-        drum.position.set(st.x, 1.55, 0);
-        drum.userData.html = `<div class="font-bold text-amber-500">${st.name}</div><div>${st.desc}</div>`;
-        interactiveObjects.push(drum);
-        scene.add(drum);
-        spinners.push({ mesh: drum, axis: "y", speed: idx % 2 === 0 ? 0.015 : -0.015 });
-      });
-
-      // Esteira saindo da Célula 2 para a Célula 3 (Data QA Gate)
-      createConveyor(1.2, 0, 2.8, 0, 0.35, 1.1);
-
-      // =========================================================================
-      // CÉLULA 3: PÓRTICO DATA QA GATE (Playwright, Pytest, Data Contracts)
-      // =========================================================================
-      const infoCell3 = {
-        html: `
-          <div class="font-bold text-emerald-500 mb-1">Célula 3 — Pórtico Data QA & Observabilidade</div>
-          <div class="mb-1.5">Inspeção automatizada de contratos de dados (schema checks, nulos, integridade referencial e testes E2E). Lotes aprovados seguem; anomalias vão para quarentena.</div>
-          <div class="text-[11px] font-mono text-emerald-400">Playwright • Pytest • Allure Report • Pydantic</div>
-        `
-      };
-      createCellEnclosure(5.4, 0, 5.4, 7.4, 0x10b981, infoCell3);
-      createConveyor(2.8, 0, 8.2, 0, 0.35, 1.1);
-
-      // Arco do Scanner Laser Industrial
-      const archLeft = new THREE.Mesh(
-        new THREE.BoxGeometry(0.35, 2.6, 0.35),
-        new THREE.MeshPhongMaterial({ color: 0x059669 })
-      );
-      archLeft.position.set(5.4, 1.3, -1.1);
-      const archRight = archLeft.clone();
-      archRight.position.set(5.4, 1.3, 1.1);
-      const archTop = new THREE.Mesh(
-        new THREE.BoxGeometry(0.55, 0.35, 2.6),
-        new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.3 })
-      );
-      archTop.position.set(5.4, 2.6, 0);
-      archTop.userData.html = infoCell3.html;
-      interactiveObjects.push(archTop);
-      scene.add(archLeft, archRight, archTop);
-
-      // Cortina de Laser Verde oscilante
-      laserScanner = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.05, 2.1),
-        new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
-      );
-      laserScanner.rotation.y = Math.PI / 2;
-      laserScanner.position.set(5.4, 1.4, 0);
-      scene.add(laserScanner);
-
-      // Baia de Quarentena lateral dentro da Célula 3
-      const quarantineBay = new THREE.Mesh(
-        new THREE.BoxGeometry(1.3, 0.4, 1.1),
-        new THREE.MeshPhongMaterial({ color: 0xe11d48, emissive: 0xe11d48, emissiveIntensity: 0.25 })
-      );
-      quarantineBay.position.set(6.4, 0.25, 2.3);
-      quarantineBay.userData.html = `
-        <div class="font-bold text-rose-500">Dead-Letter / Quarentena QA</div>
-        <div>Registros que violam contratos de schema ou regras de negócio são isolados sem interromper o pipeline principal.</div>
-      `;
-      interactiveObjects.push(quarantineBay);
-      scene.add(quarantineBay);
-
-      // Esteira saindo da Célula 3 para a Célula 4 (GenAI, Grafos & BI)
-      createConveyor(8.2, 0, 9.8, 0, 0.35, 1.1);
-
-      // =========================================================================
-      // CÉLULA 4: REATOR GENAI, GRAFOS & BI (LLM + GraphFrames + MLlib + Power BI)
-      // =========================================================================
-      const infoCell4 = {
-        html: `
-          <div class="font-bold text-purple-500 mb-1">Célula 4 — Reator GenAI, Grafos & BI</div>
-          <div class="mb-1.5">Os dados certificados alimentam simultaneamente modelos preditivos (MLlib / Random Forest), análise topológica em grafos (GraphFrames / NetworkX), LLMs (Gemini) e painéis executivos.</div>
-          <div class="text-[11px] font-mono text-purple-400">Gemini GenAI • GraphFrames • NetworkX • MLlib • Power BI</div>
-        `
-      };
-      createCellEnclosure(14.0, 0, 8.6, 7.4, 0xa855f7, infoCell4);
-
-      // Hub Distribuidor na entrada da Célula 4
-      const splitter = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.85, 0),
-        new THREE.MeshPhongMaterial({ color: 0x9333ea, emissive: 0xa855f7, emissiveIntensity: 0.35 })
-      );
-      splitter.position.set(10.6, 1.0, 0);
-      splitter.userData.html = infoCell4.html;
-      interactiveObjects.push(splitter);
-      scene.add(splitter);
-      spinners.push({ mesh: splitter, axis: "y", speed: 0.02 });
-
-      // Sub-módulo A: Núcleo Neural LLM (Gemini Structured Outputs)
-      const llmCore = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.1, 1),
-        new THREE.MeshPhongMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.35 })
-      );
-      llmCore.position.set(14.2, 1.7, -1.8);
-      llmCore.userData.html = `
-        <div class="font-bold text-purple-500">Motor LLM & GenAI (Structured Outputs)</div>
-        <div>Classificação semântica de textos não estruturados com schemas Pydantic e fallback determinístico.</div>
-      `;
-      interactiveObjects.push(llmCore);
-      scene.add(llmCore);
-      spinners.push({ mesh: llmCore, axis: "y", speed: 0.014 });
-
-      // Sub-módulo B: Grafo Topológico & ML (GraphFrames / NetworkX / Random Forest)
-      const graphCore = new THREE.Mesh(
-        new THREE.DodecahedronGeometry(1.05, 0),
-        new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
-      );
-      graphCore.position.set(14.2, 1.6, 1.8);
-      graphCore.userData.html = `
-        <div class="font-bold text-sky-500">Topologia em Grafos & Machine Learning</div>
-        <div>Cálculo de PageRank, Connected Components e score preditivo de risco operacional.</div>
-      `;
-      interactiveObjects.push(graphCore);
-      scene.add(graphCore);
-      spinners.push({ mesh: graphCore, axis: "x", speed: 0.012 });
-
-      // Sub-módulo C: Painel Executivo BI & FP&A na saída
-      const biScreen = new THREE.Mesh(
-        new THREE.BoxGeometry(0.25, 2.0, 3.2),
-        new THREE.MeshPhongMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.25, transparent: true, opacity: 0.85 })
-      );
-      biScreen.position.set(17.2, 1.6, 0);
-      biScreen.userData.html = `
-        <div class="font-bold text-amber-500">Camada Executiva (Power BI & FP&A)</div>
-        <div>Indicadores de margem líquida, OTIF, auditoria fiscal e simulações financeiras para tomada de decisão.</div>
-      `;
-      interactiveObjects.push(biScreen);
-      scene.add(biScreen);
-
-      // Tubos internos da Célula 4 conectando Splitter -> LLM / Grafos -> BI
-      const pSplit = new THREE.Vector3(10.6, 1.0, 0);
-      const pLlm = new THREE.Vector3(14.2, 1.7, -1.8);
-      const pGraph = new THREE.Vector3(14.2, 1.6, 1.8);
-      const pBi = new THREE.Vector3(17.1, 1.6, 0);
-
-      const c1 = createPipe(pSplit, pLlm, 0xc084fc, 0.07);
-      const c2 = createPipe(pSplit, pGraph, 0x38bdf8, 0.07);
-      const c3 = createPipe(pLlm, pBi, 0xfacc15, 0.07);
-      const c4 = createPipe(pGraph, pBi, 0xfacc15, 0.07);
-
-      spawnFlowItem(c1, 0xc084fc, "sphere", 0.14, 0.1, 0.008);
-      spawnFlowItem(c2, 0x38bdf8, "sphere", 0.14, 0.5, 0.008);
-      spawnFlowItem(c3, 0xfacc15, "sphere", 0.14, 0.3, 0.008);
-      spawnFlowItem(c4, 0xfacc15, "sphere", 0.14, 0.7, 0.008);
-
-      // Linha principal da esteira (Célula 1 -> Célula 2 -> Célula 3 -> Célula 4)
-      const mainBeltCurve = new THREE.LineCurve3(
-        new THREE.Vector3(-11.2, 0.62, 0),
-        new THREE.Vector3(10.4, 0.62, 0)
-      );
-      for (let i = 0; i < 7; i++) {
-        spawnFlowItem(mainBeltCurve, 0x38bdf8, "crate", 0.28, i / 7, 0.0028);
-      }
-
-      // Fluxo ocasional desviado para quarentena QA
-      const rejectCurve = new THREE.QuadraticBezierCurve3(
-        new THREE.Vector3(5.4, 0.62, 0),
-        new THREE.Vector3(5.9, 1.1, 1.2),
-        new THREE.Vector3(6.4, 0.55, 2.3)
-      );
-      spawnFlowItem(rejectCurve, 0xf43f5e, "crate", 0.22, 0.0, 0.0045);
-
-      raycaster = new THREE.Raycaster();
-      mouse = new THREE.Vector2();
-
-      container.addEventListener("mousemove", (e) => {
-        const rect = container.getBoundingClientRect();
-        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        updateTooltip(e.clientX - rect.left, e.clientY - rect.top);
-      });
-
-      window.addEventListener("resize", () => {
-        camera.aspect = container.clientWidth / container.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(container.clientWidth, container.clientHeight);
-      });
-
-      animate();
-    }
-
-    function spawnFlowItem(curve, colorHex, kind, size, initialT, speed, temporary = false) {
-      const geo = kind === "crate"
-        ? new THREE.BoxGeometry(size, size * 0.75, size)
-        : new THREE.SphereGeometry(size, 10, 10);
-      const mat = new THREE.MeshPhongMaterial({
-        color: colorHex,
-        emissive: colorHex,
-        emissiveIntensity: 0.35
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      scene.add(mesh);
-      flowItems.push({ mesh, curve, t: initialT, speed, kind, temporary });
-    }
-
-    function triggerEtlBurst() {
-      const mainBeltCurve = new THREE.LineCurve3(
-        new THREE.Vector3(-11.2, 0.65, 0),
-        new THREE.Vector3(10.4, 0.65, 0)
-      );
-      for (let i = 0; i < 5; i++) {
-        spawnFlowItem(mainBeltCurve, 0x34d399, "crate", 0.32, 0.0, 0.006 + i * 0.0008, true);
-      }
-    }
-
-    function updateTooltip(x, y) {
-      const tooltip = document.getElementById("tooltip");
-      raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(interactiveObjects);
-      if (hits.length > 0 && hits[0].object.userData.html) {
-        tooltip.innerHTML = hits[0].object.userData.html;
-        tooltip.style.display = "block";
-        tooltip.style.left = `${Math.min(x + 16, 480)}px`;
-        tooltip.style.top = `${Math.max(y - 12, 12)}px`;
-      } else {
-        tooltip.style.display = "none";
-      }
-    }
-
-    let clockTick = 0;
-    function animate() {
-      requestAnimationFrame(animate);
-      clockTick += 0.05;
-
-      spinners.forEach(s => {
-        s.mesh.rotation[s.axis] += s.speed;
-      });
-
-      if (laserScanner) {
-        laserScanner.position.z = Math.sin(clockTick * 1.4) * 0.65;
-      }
-
-      for (let i = flowItems.length - 1; i >= 0; i--) {
-        const item = flowItems[i];
-        item.t += item.speed;
-        if (item.t >= 1) {
-          if (item.temporary) {
-            scene.remove(item.mesh);
-            flowItems.splice(i, 1);
-            continue;
-          } else {
-            item.t = 0;
-          }
-        }
-        const pos = item.curve.getPoint(item.t);
-        item.mesh.position.copy(pos);
-
-        // Muda a cor da caixa conforme atravessa Bronze -> Silver -> Gold -> QA
-        if (item.kind === "crate" && !item.temporary && pos.y > 0.6) {
-          if (pos.x < -5.1) item.mesh.material.color.setHex(0xd97706);      // Bronze
-          else if (pos.x < -2.1) item.mesh.material.color.setHex(0xe2e8f0); // Silver
-          else if (pos.x < 5.4) item.mesh.material.color.setHex(0xfacc15);  // Gold
-          else item.mesh.material.color.setHex(0x10b981);                   // Aprovado QA
-        }
-      }
-
-      controls.update();
-      renderer.render(scene, camera);
     }
 
     applyTheme(isLightMode);
-    init3D();
-
     document.getElementById("theme-toggle").addEventListener("click", () => applyTheme(!isLightMode));
-    document.getElementById("burst-etl").addEventListener("click", triggerEtlBurst);
+
+    // Tooltip interativo nos módulos do diagrama SVG
+    const wrap = document.getElementById("diagram-wrap");
+    const tooltip = document.getElementById("tooltip");
+
+    document.querySelectorAll(".hover-module").forEach(mod => {
+      mod.addEventListener("mousemove", (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const title = mod.getAttribute("data-title");
+        const desc = mod.getAttribute("data-desc");
+        const stack = mod.getAttribute("data-stack");
+
+        tooltip.innerHTML = `
+          <div class="font-bold text-sky-500 mb-1">${title}</div>
+          <div class="mb-1.5 leading-snug">${desc}</div>
+          <div class="text-[11px] font-mono text-emerald-500">${stack}</div>
+        `;
+        tooltip.style.display = "block";
+        tooltip.style.left = `${Math.min(e.clientX - rect.left + 16, rect.width - 300)}px`;
+        tooltip.style.top = `${Math.max(e.clientY - rect.top - 12, 12)}px`;
+      });
+
+      mod.addEventListener("mouseleave", () => {
+        tooltip.style.display = "none";
+      });
+    });
+
+    // Botão para acelerar engrenagens e fluxo de pacotes por 3 segundos
+    const burstBtn = document.getElementById("burst-etl");
+    const gearBig = document.getElementById("gear-big");
+    const gearSmall = document.getElementById("gear-small");
+    const statusBadge = document.getElementById("pipeline-status");
+
+    burstBtn.addEventListener("click", () => {
+      gearBig.classList.remove("gear-cw");
+      gearBig.classList.add("gear-fast-cw");
+      gearSmall.classList.remove("gear-ccw");
+      gearSmall.classList.add("gear-fast-ccw");
+      statusBadge.textContent = "BATCH BURST RUNNING • HIGH THROUGHPUT";
+
+      setTimeout(() => {
+        gearBig.classList.remove("gear-fast-cw");
+        gearBig.classList.add("gear-cw");
+        gearSmall.classList.remove("gear-fast-ccw");
+        gearSmall.classList.add("gear-ccw");
+        statusBadge.textContent = "PIPELINE ACTIVE • CONTRACT TESTS PASSING";
+      }, 3000);
+    });
   </script>
 </body>
 </html>
