@@ -18,8 +18,8 @@
       --card-border: rgba(51, 65, 85, 0.72);
       --sub-bg: rgba(15, 23, 42, 0.9);
       --canvas-bg: radial-gradient(circle at center, #0f172a 0%, #03060d 100%);
-      --overlay-bg: rgba(2, 6, 23, 0.84);
-      --tooltip-bg: rgba(15, 23, 42, 0.96);
+      --overlay-bg: rgba(2, 6, 23, 0.86);
+      --tooltip-bg: rgba(15, 23, 42, 0.97);
     }
 
     html.light {
@@ -32,8 +32,8 @@
       --card-border: rgba(203, 213, 225, 0.95);
       --sub-bg: #f8fafc;
       --canvas-bg: radial-gradient(circle at center, #ffffff 0%, #e2e8f0 100%);
-      --overlay-bg: rgba(255, 255, 255, 0.9);
-      --tooltip-bg: rgba(255, 255, 255, 0.97);
+      --overlay-bg: rgba(255, 255, 255, 0.92);
+      --tooltip-bg: rgba(255, 255, 255, 0.98);
     }
 
     body {
@@ -67,7 +67,7 @@
     #etl-stage {
       position: relative;
       width: 100%;
-      height: 490px;
+      height: 520px;
       border-radius: 1rem;
       overflow: hidden;
       border: 1px solid var(--border-main);
@@ -85,8 +85,8 @@
       font-size: 12px;
       display: none;
       z-index: 30;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      max-width: 300px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      max-width: 310px;
     }
 
     .theme-overlay {
@@ -141,7 +141,7 @@
 
         <button id="burst-etl" type="button"
           class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold rounded-lg px-4 py-2.5 flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-lg shadow-sky-500/20">
-          ⚡ Disparar Lote ETL + LLM
+          ⚡ Injetar Lote na Planta ETL
         </button>
 
         <div class="sub-card rounded-xl p-3.5 text-left lg:text-right max-w-[240px]">
@@ -152,29 +152,29 @@
       </div>
     </header>
 
-    <!-- Palco 3D Arquitetura ETL + QA + LLM -->
+    <!-- Palco 3D Planta Industrial de Dados -->
     <section class="space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 class="text-lg font-bold theme-heading">Arquitetura Viva 3D — Fluxo ETL, Medallion Lakehouse, Data QA & GenAI</h2>
-          <p class="text-xs theme-muted">Passe o cursor sobre cada módulo 3D para inspecionar a stack aplicada em cada camada do pipeline.</p>
+          <h2 class="text-lg font-bold theme-heading">Planta Industrial de Dados 3D — Linha de Produção ETL, Data QA & GenAI</h2>
+          <p class="text-xs theme-muted">Cada célula delimitada representa uma estação do pipeline industrial. Passe o cursor sobre as máquinas e módulos para inspecionar a interação.</p>
         </div>
         <span class="text-[11px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded self-start">
-          PIPELINE STATUS: HEALTHY • 99.9% CONTRACT SLA
+          FACTORY LINE: ACTIVE • THROUGHPUT 100%
         </span>
       </div>
 
       <div id="etl-stage">
         <div id="tooltip"></div>
         <div class="absolute top-3 left-3 z-10 theme-overlay rounded-lg px-3.5 py-2.5 text-xs space-y-1.5 backdrop-blur-md">
-          <div class="font-bold theme-heading">Topologia do Pipeline 3D</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span> 1. Ingestão Multi-Fonte (APIs, ERP, SQL, Logs)</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span> 2. Camadas Medallion (Bronze • Silver • Gold)</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> 3. Data QA Gate (Playwright, Pytest, Contracts)</div>
-          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span> 4. Inteligência (LLM GenAI, GraphFrames, MLlib, BI)</div>
+          <div class="font-bold theme-heading">Células da Linha Industrial 3D</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-sky-400 bg-sky-500/30 inline-block"></span> Célula 1: Ingestão Multi-Fonte (APIs, ERP, SQL, Logs &rarr; S3)</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-amber-400 bg-amber-500/30 inline-block"></span> Célula 2: Refinaria Medallion (Bronze &rarr; Silver &rarr; Gold)</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-emerald-400 bg-emerald-500/30 inline-block"></span> Célula 3: Pórtico Data QA (Scanner Laser & Quarentena)</div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm border border-purple-400 bg-purple-500/30 inline-block"></span> Célula 4: Reator GenAI, Grafos & BI (LLM + ML + Power BI)</div>
         </div>
         <div class="absolute bottom-3 right-3 z-10 text-[11px] theme-muted theme-overlay px-3 py-1 rounded backdrop-blur-md">
-          Arraste para orbitar • Scroll para zoom • Hover nos blocos 3D
+          Arraste para orbitar • Scroll para zoom • Hover nas células industriais
         </div>
       </div>
     </section>
@@ -187,7 +187,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Projeto Novo -->
         <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4 border-sky-500/40">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -205,7 +204,6 @@
           </div>
         </article>
 
-        <!-- Supply Chain Graph -->
         <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -222,7 +220,6 @@
           </div>
         </article>
 
-        <!-- Retail Open Lakehouse -->
         <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -239,7 +236,6 @@
           </div>
         </article>
 
-        <!-- QA Playwright -->
         <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -256,7 +252,6 @@
           </div>
         </article>
 
-        <!-- Alocador Cheques -->
         <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -273,7 +268,6 @@
           </div>
         </article>
 
-        <!-- Gerador Cobranças -->
         <article class="glass-card project-card rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
@@ -386,64 +380,118 @@
   <script>
     let isLightMode = localStorage.getItem("portfolio-theme") === "light";
     let scene, camera, renderer, controls, raycaster, mouse;
-    let interactiveNodes = [];
-    let rotatingMeshes = [];
-    let packets = [];
-    let routes = [];
+    let interactiveObjects = [];
+    let spinners = [];
+    let flowItems = [];
+    let cellEnclosures = [];
+    let laserScanner = null;
     let gridHelper = null;
 
-    const PIPELINE_NODES = [
-      {
-        id: "sources",
-        label: "1. Fontes & Ingestão",
-        x: -11, y: 1.2, z: 0,
-        color: 0x0ea5e9,
-        shape: "cubes",
-        title: "Ingestão Multi-Fonte & APIs",
-        desc: "Coleta automatizada via Python, APIs RESTful, SQL, ERPs contábeis e logs operacionais.",
-        stack: "Python • SQL • API REST • SeaweedFS S3"
-      },
-      {
-        id: "bronze",
-        label: "2. Camada Bronze",
-        x: -5.5, y: 1.4, z: -2.2,
-        color: 0xd97706,
-        shape: "cylinder",
-        title: "Camada Bronze (Raw Immutable)",
-        desc: "Armazenamento colunar particionado (Hive dt=YYYY-MM-DD) preservando linhagem e dados brutos.",
-        stack: "Parquet • Delta Lake • S3 Object Storage"
-      },
-      {
-        id: "qa",
-        label: "3. Data QA Gate",
-        x: -1.5, y: 2.5, z: 2.4,
-        color: 0x10b981,
-        shape: "torus",
-        title: "Data QA & Observabilidade",
-        desc: "Validação de contratos de dados (schema checks), integridade referencial e testes E2E automatizados.",
-        stack: "Playwright • Pytest • Allure Report • Pydantic"
-      },
-      {
-        id: "silver",
-        label: "4. Silver & Gold DW",
-        x: 3.5, y: 1.6, z: -1.6,
-        color: 0x38bdf8,
-        shape: "octa",
-        title: "Transformação & Modelagem Dimensional",
-        desc: "Processamento vetorial e distribuído com Star Schema, SCD Type 2 e Data Marts executivos.",
-        stack: "PySpark • Polars • DuckDB • dbt • BigQuery"
-      },
-      {
-        id: "llm",
-        label: "5. GenAI, Grafos & BI",
-        x: 10.5, y: 1.8, z: 0.4,
-        color: 0xa855f7,
-        shape: "icosa",
-        title: "LLMs, Grafos & Inteligência Analítica",
-        desc: "Classificação semântica via LLM, centralidade PageRank, ML preditivo e dashboards executivos.",
-        stack: "Gemini GenAI • GraphFrames • NetworkX • MLlib • Power BI"
+    function createCellEnclosure(cx, cz, width, depth, colorHex, info) {
+      const group = new THREE.Group();
+
+      // Piso translúcido da célula
+      const floorGeo = new THREE.PlaneGeometry(width, depth);
+      floorGeo.rotateX(-Math.PI / 2);
+      const floorMat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: isLightMode ? 0.12 : 0.08,
+        side: THREE.DoubleSide
+      });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.position.set(cx, 0.03, cz);
+      floor.userData.html = info.html;
+      interactiveObjects.push(floor);
+      group.add(floor);
+
+      // Borda luminosa perimetral (tubos baixos + postes de canto)
+      const hw = width / 2;
+      const hd = depth / 2;
+      const pts = [
+        new THREE.Vector3(cx - hw, 0.08, cz - hd),
+        new THREE.Vector3(cx + hw, 0.08, cz - hd),
+        new THREE.Vector3(cx + hw, 0.08, cz + hd),
+        new THREE.Vector3(cx - hw, 0.08, cz + hd),
+        new THREE.Vector3(cx - hw, 0.08, cz - hd)
+      ];
+      const borderGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      const borderLine = new THREE.Line(borderGeo, new THREE.LineBasicMaterial({ color: colorHex }));
+      group.add(borderLine);
+
+      // Moldura superior sutil (gaiola industrial aberta)
+      const hTop = 3.6;
+      const ptsTop = pts.map(p => new THREE.Vector3(p.x, hTop, p.z));
+      const topLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(ptsTop),
+        new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.35 })
+      );
+      group.add(topLine);
+
+      // 4 pilares verticais de canto delimitando a célula
+      const corners = [
+        [cx - hw, cz - hd],
+        [cx + hw, cz - hd],
+        [cx + hw, cz + hd],
+        [cx - hw, cz + hd]
+      ];
+      corners.forEach(([px, pz]) => {
+        const post = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.05, 0.05, hTop, 8),
+          new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.5 })
+        );
+        post.position.set(px, hTop / 2, pz);
+        group.add(post);
+      });
+
+      scene.add(group);
+      cellEnclosures.push({ floorMat, borderLine, colorHex });
+    }
+
+    function createConveyor(x1, z1, x2, z2, y = 0.35, width = 1.1) {
+      const dx = x2 - x1;
+      const dz = z2 - z1;
+      const len = Math.sqrt(dx * dx + dz * dz);
+      const angle = Math.atan2(dz, dx);
+
+      const beltGroup = new THREE.Group();
+      beltGroup.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+      beltGroup.rotation.y = -angle;
+
+      // Trilho metálico lateral
+      const frame = new THREE.Mesh(
+        new THREE.BoxGeometry(len, 0.16, width),
+        new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 60 })
+      );
+      beltGroup.add(frame);
+
+      // Roletes ao longo da esteira
+      const rollerCount = Math.max(4, Math.floor(len / 0.55));
+      const rollerMat = new THREE.MeshPhongMaterial({ color: 0x64748b });
+      for (let i = 0; i <= rollerCount; i++) {
+        const rx = -len / 2 + (len * i) / rollerCount;
+        const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, width * 0.92, 8), rollerMat);
+        roller.rotation.x = Math.PI / 2;
+        roller.position.set(rx, 0.09, 0);
+        beltGroup.add(roller);
+        spinners.push({ mesh: roller, axis: "z", speed: -0.06 });
       }
-    ];
+
+      scene.add(beltGroup);
+    }
+
+    function createPipe(p1, p2, colorHex, radius = 0.09) {
+      const curve = new THREE.LineCurve3(p1, p2);
+      const geo = new THREE.TubeGeometry(curve, 8, radius, 8, false);
+      const mat = new THREE.MeshPhongMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: 0.35,
+        shininess: 100
+      });
+      scene.add(new THREE.Mesh(geo, mat));
+      return curve;
+    }
 
     function applyTheme(light) {
       isLightMode = light;
@@ -467,22 +515,25 @@
         scene.fog.color.setHex(light ? 0xe2e8f0 : 0x050914);
         if (gridHelper) scene.remove(gridHelper);
         gridHelper = new THREE.GridHelper(
-          42,
-          28,
+          54,
+          36,
           light ? 0x94a3b8 : 0x1e293b,
           light ? 0xcbd5e1 : 0x0f172a
         );
         scene.add(gridHelper);
+        cellEnclosures.forEach(c => {
+          c.floorMat.opacity = light ? 0.14 : 0.08;
+        });
       }
     }
 
     function init3D() {
       const container = document.getElementById("etl-stage");
       scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(isLightMode ? 0xe2e8f0 : 0x050914, 0.018);
+      scene.fog = new THREE.FogExp2(isLightMode ? 0xe2e8f0 : 0x050914, 0.013);
 
-      camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 150);
-      camera.position.set(0, 11.5, 21.5);
+      camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 180);
+      camera.position.set(0, 14.5, 25.5);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(container.clientWidth, container.clientHeight);
@@ -492,117 +543,268 @@
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.06;
-      controls.maxPolarAngle = Math.PI / 2.1;
-      controls.minDistance = 8;
-      controls.maxDistance = 42;
+      controls.maxPolarAngle = Math.PI / 2.08;
+      controls.minDistance = 10;
+      controls.maxDistance = 48;
 
       scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-      const pLight1 = new THREE.PointLight(0x38bdf8, 1.4, 50);
-      pLight1.position.set(-8, 12, 10);
-      scene.add(pLight1);
-
-      const pLight2 = new THREE.PointLight(0xa855f7, 1.4, 50);
-      pLight2.position.set(10, 12, -8);
-      scene.add(pLight2);
+      const dirLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+      dirLight.position.set(12, 24, 15);
+      scene.add(dirLight);
 
       gridHelper = new THREE.GridHelper(
-        42,
-        28,
+        54,
+        36,
         isLightMode ? 0x94a3b8 : 0x1e293b,
         isLightMode ? 0xcbd5e1 : 0x0f172a
       );
       scene.add(gridHelper);
 
-      const nodePositions = {};
+      // =========================================================================
+      // CÉLULA 1: INGESTÃO MULTI-FONTE (APIs, ERP, SQL, Logs -> Multiplexer S3)
+      // =========================================================================
+      const infoCell1 = {
+        html: `
+          <div class="font-bold text-sky-500 mb-1">Célula 1 — Ingestão Multi-Fonte</div>
+          <div class="mb-1.5">4 conectores paralelos (APIs REST, ERP Contábil, Bancos SQL e Logs) bombeiam eventos via dutos assíncronos para o Multiplexador Python/S3.</div>
+          <div class="text-[11px] font-mono text-sky-400">Python • FastAPI • SQL • SeaweedFS S3</div>
+        `
+      };
+      createCellEnclosure(-13.5, 0, 7.6, 7.4, 0x0ea5e9, infoCell1);
 
-      PIPELINE_NODES.forEach(node => {
-        const group = new THREE.Group();
-        group.position.set(node.x, node.y, node.z);
+      // Coletor Multiplexador Central da Célula 1
+      const muxMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.95, 1.15, 2.2, 16),
+        new THREE.MeshPhongMaterial({ color: 0x0284c7, emissive: 0x0ea5e9, emissiveIntensity: 0.25 })
+      );
+      muxMesh.position.set(-11.4, 1.2, 0);
+      muxMesh.userData.html = infoCell1.html;
+      interactiveObjects.push(muxMesh);
+      scene.add(muxMesh);
 
-        let mainMesh;
-        const mat = new THREE.MeshPhongMaterial({
-          color: node.color,
-          emissive: node.color,
-          emissiveIntensity: 0.28,
-          shininess: 90,
-          transparent: true,
-          opacity: 0.92
-        });
-
-        if (node.shape === "cubes") {
-          mainMesh = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), mat);
-          const sub1 = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), mat);
-          sub1.position.set(-1.1, -0.5, 1.1);
-          const sub2 = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.85, 0.85), mat);
-          sub2.position.set(0.9, 0.7, -1.1);
-          group.add(sub1, sub2);
-        } else if (node.shape === "cylinder") {
-          mainMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 2.2, 24), mat);
-        } else if (node.shape === "torus") {
-          mainMesh = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.34, 16, 36), mat);
-          const core = new THREE.Mesh(
-            new THREE.OctahedronGeometry(0.7, 0),
-            new THREE.MeshBasicMaterial({ color: 0x34d399, wireframe: true })
-          );
-          group.add(core);
-        } else if (node.shape === "octa") {
-          mainMesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.6, 0), mat);
-        } else {
-          mainMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 1), mat);
-          const wire = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(2.15, 1),
-            new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true, transparent: true, opacity: 0.35 })
-          );
-          group.add(wire);
-        }
-
-        group.add(mainMesh);
-        rotatingMeshes.push({ mesh: mainMesh, speedY: 0.008, speedX: node.shape === "torus" ? 0.01 : 0.002 });
-
-        // Base pedestal
-        const ringGeo = new THREE.RingGeometry(1.4, 1.75, 32);
-        ringGeo.rotateX(-Math.PI / 2);
-        const ring = new THREE.Mesh(
-          ringGeo,
-          new THREE.MeshBasicMaterial({ color: node.color, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+      const sourceZ = [-2.5, -0.85, 0.85, 2.5];
+      const sourceLabels = ["API REST", "ERP Contábil", "Bancos SQL", "Logs / GPS"];
+      sourceZ.forEach((sz, idx) => {
+        const srcBox = new THREE.Mesh(
+          new THREE.BoxGeometry(0.95, 0.95, 0.95),
+          new THREE.MeshPhongMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.25 })
         );
-        ring.position.set(node.x, 0.04, node.z);
-        scene.add(ring);
-
-        mainMesh.userData.html = `
-          <div class="font-bold text-sky-500 mb-1">${node.title}</div>
-          <div class="mb-1.5 leading-snug">${node.desc}</div>
-          <div class="text-[11px] font-mono text-emerald-500">${node.stack}</div>
+        srcBox.position.set(-15.8, 0.8, sz);
+        srcBox.userData.html = `
+          <div class="font-bold text-sky-500">Fonte: ${sourceLabels[idx]}</div>
+          <div>Extração incremental e validação inicial de payload antes da gravação no bucket Bronze.</div>
         `;
-        interactiveNodes.push(mainMesh);
-        scene.add(group);
-        nodePositions[node.id] = new THREE.Vector3(node.x, node.y, node.z);
+        interactiveObjects.push(srcBox);
+        scene.add(srcBox);
+        spinners.push({ mesh: srcBox, axis: "y", speed: 0.012 + idx * 0.002 });
+
+        // Duto transparente conectando cada fonte ao Multiplexador
+        const pipeCurve = createPipe(
+          new THREE.Vector3(-15.3, 0.8, sz),
+          new THREE.Vector3(-11.6, 1.1, 0),
+          0x38bdf8,
+          0.08
+        );
+        spawnFlowItem(pipeCurve, 0x38bdf8, "sphere", 0.13, (idx * 0.25) % 1, 0.009);
       });
 
-      // Conexões do pipeline ETL + QA + LLM
-      const edges = [
-        ["sources", "bronze", 0x0ea5e9],
-        ["bronze", "qa", 0x10b981],
-        ["bronze", "silver", 0xf59e0b],
-        ["qa", "silver", 0x10b981],
-        ["silver", "llm", 0xa855f7]
+      // Esteira saindo da Célula 1 para a Célula 2 (Medallion)
+      createConveyor(-11.2, 0, -8.2, 0, 0.35, 1.0);
+
+      // =========================================================================
+      // CÉLULA 2: REFINARIA MEDALLION (Bronze -> Silver -> Gold)
+      // =========================================================================
+      const infoCell2 = {
+        html: `
+          <div class="font-bold text-amber-500 mb-1">Célula 2 — Refinaria Medallion Lakehouse</div>
+          <div class="mb-1.5">Linha contínua onde dados brutos (Bronze Parquet) são higienizados e enriquecidos (Silver PySpark/Polars) até virarem tabelas dimensionais (Gold dbt/DuckDB/BigQuery).</div>
+          <div class="text-[11px] font-mono text-amber-400">Parquet • Delta Lake • PySpark • Polars • dbt • DuckDB</div>
+        `
+      };
+      createCellEnclosure(-3.6, 0, 9.6, 7.4, 0xf59e0b, infoCell2);
+
+      // Esteira atravessando os 3 estágios Medallion
+      createConveyor(-8.2, 0, 1.2, 0, 0.35, 1.15);
+
+      const medallionStages = [
+        { x: -6.6, color: 0xb45309, name: "Estágio Bronze (Raw Parquet)", desc: "Dados imutáveis particionados por data (dt=YYYY-MM-DD)." },
+        { x: -3.6, color: 0x94a3b8, name: "Estágio Silver (Polars / PySpark)", desc: "Deduplicação, tipagem estrita, regras fiscais e joins." },
+        { x: -0.6, color: 0xf59e0b, name: "Estágio Gold (dbt / DuckDB / BigQuery)", desc: "Star Schema, SCD Type 2 e Data Marts prontos para consumo." }
       ];
 
-      edges.forEach(([fromId, toId, colorHex], idx) => {
-        const p0 = nodePositions[fromId];
-        const p2 = nodePositions[toId];
-        const mid = new THREE.Vector3((p0.x + p2.x) / 2, Math.max(p0.y, p2.y) + 1.1, (p0.z + p2.z) / 2);
-        const curve = new THREE.QuadraticBezierCurve3(p0, mid, p2);
-        const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
-        const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.7 }));
-        scene.add(line);
-        routes.push({ curve, color: colorHex });
-
-        // Pacotes contínuos fluindo no pipeline
-        for (let i = 0; i < 3; i++) {
-          spawnPacket(curve, colorHex, (i * 0.33 + idx * 0.12) % 1, 0.0045);
-        }
+      medallionStages.forEach((st, idx) => {
+        // Pórtico / Tambor de processamento sobre a esteira
+        const drum = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.95, 0.95, 1.6, 20),
+          new THREE.MeshPhongMaterial({
+            color: st.color,
+            emissive: st.color,
+            emissiveIntensity: 0.25,
+            transparent: true,
+            opacity: 0.88
+          })
+        );
+        drum.position.set(st.x, 1.55, 0);
+        drum.userData.html = `<div class="font-bold text-amber-500">${st.name}</div><div>${st.desc}</div>`;
+        interactiveObjects.push(drum);
+        scene.add(drum);
+        spinners.push({ mesh: drum, axis: "y", speed: idx % 2 === 0 ? 0.015 : -0.015 });
       });
+
+      // Esteira saindo da Célula 2 para a Célula 3 (Data QA Gate)
+      createConveyor(1.2, 0, 2.8, 0, 0.35, 1.1);
+
+      // =========================================================================
+      // CÉLULA 3: PÓRTICO DATA QA GATE (Playwright, Pytest, Data Contracts)
+      // =========================================================================
+      const infoCell3 = {
+        html: `
+          <div class="font-bold text-emerald-500 mb-1">Célula 3 — Pórtico Data QA & Observabilidade</div>
+          <div class="mb-1.5">Inspeção automatizada de contratos de dados (schema checks, nulos, integridade referencial e testes E2E). Lotes aprovados seguem; anomalias vão para quarentena.</div>
+          <div class="text-[11px] font-mono text-emerald-400">Playwright • Pytest • Allure Report • Pydantic</div>
+        `
+      };
+      createCellEnclosure(5.4, 0, 5.4, 7.4, 0x10b981, infoCell3);
+      createConveyor(2.8, 0, 8.2, 0, 0.35, 1.1);
+
+      // Arco do Scanner Laser Industrial
+      const archLeft = new THREE.Mesh(
+        new THREE.BoxGeometry(0.35, 2.6, 0.35),
+        new THREE.MeshPhongMaterial({ color: 0x059669 })
+      );
+      archLeft.position.set(5.4, 1.3, -1.1);
+      const archRight = archLeft.clone();
+      archRight.position.set(5.4, 1.3, 1.1);
+      const archTop = new THREE.Mesh(
+        new THREE.BoxGeometry(0.55, 0.35, 2.6),
+        new THREE.MeshPhongMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.3 })
+      );
+      archTop.position.set(5.4, 2.6, 0);
+      archTop.userData.html = infoCell3.html;
+      interactiveObjects.push(archTop);
+      scene.add(archLeft, archRight, archTop);
+
+      // Cortina de Laser Verde oscilante
+      laserScanner = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.05, 2.1),
+        new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+      );
+      laserScanner.rotation.y = Math.PI / 2;
+      laserScanner.position.set(5.4, 1.4, 0);
+      scene.add(laserScanner);
+
+      // Baia de Quarentena lateral dentro da Célula 3
+      const quarantineBay = new THREE.Mesh(
+        new THREE.BoxGeometry(1.3, 0.4, 1.1),
+        new THREE.MeshPhongMaterial({ color: 0xe11d48, emissive: 0xe11d48, emissiveIntensity: 0.25 })
+      );
+      quarantineBay.position.set(6.4, 0.25, 2.3);
+      quarantineBay.userData.html = `
+        <div class="font-bold text-rose-500">Dead-Letter / Quarentena QA</div>
+        <div>Registros que violam contratos de schema ou regras de negócio são isolados sem interromper o pipeline principal.</div>
+      `;
+      interactiveObjects.push(quarantineBay);
+      scene.add(quarantineBay);
+
+      // Esteira saindo da Célula 3 para a Célula 4 (GenAI, Grafos & BI)
+      createConveyor(8.2, 0, 9.8, 0, 0.35, 1.1);
+
+      // =========================================================================
+      // CÉLULA 4: REATOR GENAI, GRAFOS & BI (LLM + GraphFrames + MLlib + Power BI)
+      // =========================================================================
+      const infoCell4 = {
+        html: `
+          <div class="font-bold text-purple-500 mb-1">Célula 4 — Reator GenAI, Grafos & BI</div>
+          <div class="mb-1.5">Os dados certificados alimentam simultaneamente modelos preditivos (MLlib / Random Forest), análise topológica em grafos (GraphFrames / NetworkX), LLMs (Gemini) e painéis executivos.</div>
+          <div class="text-[11px] font-mono text-purple-400">Gemini GenAI • GraphFrames • NetworkX • MLlib • Power BI</div>
+        `
+      };
+      createCellEnclosure(14.0, 0, 8.6, 7.4, 0xa855f7, infoCell4);
+
+      // Hub Distribuidor na entrada da Célula 4
+      const splitter = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.85, 0),
+        new THREE.MeshPhongMaterial({ color: 0x9333ea, emissive: 0xa855f7, emissiveIntensity: 0.35 })
+      );
+      splitter.position.set(10.6, 1.0, 0);
+      splitter.userData.html = infoCell4.html;
+      interactiveObjects.push(splitter);
+      scene.add(splitter);
+      spinners.push({ mesh: splitter, axis: "y", speed: 0.02 });
+
+      // Sub-módulo A: Núcleo Neural LLM (Gemini Structured Outputs)
+      const llmCore = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.1, 1),
+        new THREE.MeshPhongMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.35 })
+      );
+      llmCore.position.set(14.2, 1.7, -1.8);
+      llmCore.userData.html = `
+        <div class="font-bold text-purple-500">Motor LLM & GenAI (Structured Outputs)</div>
+        <div>Classificação semântica de textos não estruturados com schemas Pydantic e fallback determinístico.</div>
+      `;
+      interactiveObjects.push(llmCore);
+      scene.add(llmCore);
+      spinners.push({ mesh: llmCore, axis: "y", speed: 0.014 });
+
+      // Sub-módulo B: Grafo Topológico & ML (GraphFrames / NetworkX / Random Forest)
+      const graphCore = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(1.05, 0),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
+      );
+      graphCore.position.set(14.2, 1.6, 1.8);
+      graphCore.userData.html = `
+        <div class="font-bold text-sky-500">Topologia em Grafos & Machine Learning</div>
+        <div>Cálculo de PageRank, Connected Components e score preditivo de risco operacional.</div>
+      `;
+      interactiveObjects.push(graphCore);
+      scene.add(graphCore);
+      spinners.push({ mesh: graphCore, axis: "x", speed: 0.012 });
+
+      // Sub-módulo C: Painel Executivo BI & FP&A na saída
+      const biScreen = new THREE.Mesh(
+        new THREE.BoxGeometry(0.25, 2.0, 3.2),
+        new THREE.MeshPhongMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.25, transparent: true, opacity: 0.85 })
+      );
+      biScreen.position.set(17.2, 1.6, 0);
+      biScreen.userData.html = `
+        <div class="font-bold text-amber-500">Camada Executiva (Power BI & FP&A)</div>
+        <div>Indicadores de margem líquida, OTIF, auditoria fiscal e simulações financeiras para tomada de decisão.</div>
+      `;
+      interactiveObjects.push(biScreen);
+      scene.add(biScreen);
+
+      // Tubos internos da Célula 4 conectando Splitter -> LLM / Grafos -> BI
+      const pSplit = new THREE.Vector3(10.6, 1.0, 0);
+      const pLlm = new THREE.Vector3(14.2, 1.7, -1.8);
+      const pGraph = new THREE.Vector3(14.2, 1.6, 1.8);
+      const pBi = new THREE.Vector3(17.1, 1.6, 0);
+
+      const c1 = createPipe(pSplit, pLlm, 0xc084fc, 0.07);
+      const c2 = createPipe(pSplit, pGraph, 0x38bdf8, 0.07);
+      const c3 = createPipe(pLlm, pBi, 0xfacc15, 0.07);
+      const c4 = createPipe(pGraph, pBi, 0xfacc15, 0.07);
+
+      spawnFlowItem(c1, 0xc084fc, "sphere", 0.14, 0.1, 0.008);
+      spawnFlowItem(c2, 0x38bdf8, "sphere", 0.14, 0.5, 0.008);
+      spawnFlowItem(c3, 0xfacc15, "sphere", 0.14, 0.3, 0.008);
+      spawnFlowItem(c4, 0xfacc15, "sphere", 0.14, 0.7, 0.008);
+
+      // Linha principal da esteira (Célula 1 -> Célula 2 -> Célula 3 -> Célula 4)
+      const mainBeltCurve = new THREE.LineCurve3(
+        new THREE.Vector3(-11.2, 0.62, 0),
+        new THREE.Vector3(10.4, 0.62, 0)
+      );
+      for (let i = 0; i < 7; i++) {
+        spawnFlowItem(mainBeltCurve, 0x38bdf8, "crate", 0.28, i / 7, 0.0028);
+      }
+
+      // Fluxo ocasional desviado para quarentena QA
+      const rejectCurve = new THREE.QuadraticBezierCurve3(
+        new THREE.Vector3(5.4, 0.62, 0),
+        new THREE.Vector3(5.9, 1.1, 1.2),
+        new THREE.Vector3(6.4, 0.55, 2.3)
+      );
+      spawnFlowItem(rejectCurve, 0xf43f5e, "crate", 0.22, 0.0, 0.0045);
 
       raycaster = new THREE.Raycaster();
       mouse = new THREE.Vector2();
@@ -623,58 +825,79 @@
       animate();
     }
 
-    function spawnPacket(curve, colorHex, initialT, speed, temporary = false) {
-      const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(temporary ? 0.22 : 0.16, 10, 10),
-        new THREE.MeshBasicMaterial({ color: colorHex })
-      );
+    function spawnFlowItem(curve, colorHex, kind, size, initialT, speed, temporary = false) {
+      const geo = kind === "crate"
+        ? new THREE.BoxGeometry(size, size * 0.75, size)
+        : new THREE.SphereGeometry(size, 10, 10);
+      const mat = new THREE.MeshPhongMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.35
+      });
+      const mesh = new THREE.Mesh(geo, mat);
       scene.add(mesh);
-      packets.push({ mesh, curve, t: initialT, speed, temporary });
+      flowItems.push({ mesh, curve, t: initialT, speed, kind, temporary });
     }
 
     function triggerEtlBurst() {
-      routes.forEach((r, idx) => {
-        for (let i = 0; i < 4; i++) {
-          spawnPacket(r.curve, 0x38bdf8, 0.0, 0.014 + i * 0.002 + idx * 0.001, true);
-        }
-      });
+      const mainBeltCurve = new THREE.LineCurve3(
+        new THREE.Vector3(-11.2, 0.65, 0),
+        new THREE.Vector3(10.4, 0.65, 0)
+      );
+      for (let i = 0; i < 5; i++) {
+        spawnFlowItem(mainBeltCurve, 0x34d399, "crate", 0.32, 0.0, 0.006 + i * 0.0008, true);
+      }
     }
 
     function updateTooltip(x, y) {
       const tooltip = document.getElementById("tooltip");
       raycaster.setFromCamera(mouse, camera);
-      const hits = raycaster.intersectObjects(interactiveNodes);
+      const hits = raycaster.intersectObjects(interactiveObjects);
       if (hits.length > 0 && hits[0].object.userData.html) {
         tooltip.innerHTML = hits[0].object.userData.html;
         tooltip.style.display = "block";
-        tooltip.style.left = `${Math.min(x + 16, 460)}px`;
+        tooltip.style.left = `${Math.min(x + 16, 480)}px`;
         tooltip.style.top = `${Math.max(y - 12, 12)}px`;
       } else {
         tooltip.style.display = "none";
       }
     }
 
+    let clockTick = 0;
     function animate() {
       requestAnimationFrame(animate);
+      clockTick += 0.05;
 
-      rotatingMeshes.forEach(item => {
-        item.mesh.rotation.y += item.speedY;
-        item.mesh.rotation.x += item.speedX;
+      spinners.forEach(s => {
+        s.mesh.rotation[s.axis] += s.speed;
       });
 
-      for (let i = packets.length - 1; i >= 0; i--) {
-        const p = packets[i];
-        p.t += p.speed;
-        if (p.t >= 1) {
-          if (p.temporary) {
-            scene.remove(p.mesh);
-            packets.splice(i, 1);
+      if (laserScanner) {
+        laserScanner.position.z = Math.sin(clockTick * 1.4) * 0.65;
+      }
+
+      for (let i = flowItems.length - 1; i >= 0; i--) {
+        const item = flowItems[i];
+        item.t += item.speed;
+        if (item.t >= 1) {
+          if (item.temporary) {
+            scene.remove(item.mesh);
+            flowItems.splice(i, 1);
             continue;
           } else {
-            p.t = 0;
+            item.t = 0;
           }
         }
-        p.mesh.position.copy(p.curve.getPoint(p.t));
+        const pos = item.curve.getPoint(item.t);
+        item.mesh.position.copy(pos);
+
+        // Muda a cor da caixa conforme atravessa Bronze -> Silver -> Gold -> QA
+        if (item.kind === "crate" && !item.temporary && pos.y > 0.6) {
+          if (pos.x < -5.1) item.mesh.material.color.setHex(0xd97706);      // Bronze
+          else if (pos.x < -2.1) item.mesh.material.color.setHex(0xe2e8f0); // Silver
+          else if (pos.x < 5.4) item.mesh.material.color.setHex(0xfacc15);  // Gold
+          else item.mesh.material.color.setHex(0x10b981);                   // Aprovado QA
+        }
       }
 
       controls.update();
