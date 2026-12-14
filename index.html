@@ -209,7 +209,7 @@
     <section class="space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 class="text-lg font-bold theme-heading">Arquitetura de Dados End-to-End — Fluxo ETL/ELT, Lakehouse, Data QA & GenAI</h2>
+          <h2 class="text-lg font-bold theme-heading">Arquitetura de Dados End-to-End — Kubernetes, ETL/ELT, Lakehouse, Data QA & GenAI</h2>
           <p class="text-xs theme-muted">Diagrama interativo da minha stack: passe o cursor sobre cada bloco ou etapa para visualizar detalhes técnicos.</p>
         </div>
         <span id="pipeline-status" class="text-[11px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded self-start">
@@ -244,7 +244,7 @@
             <path id="path-lake-ai" d="M 960 255 C 1005 255, 1015 335, 1060 335" />
           </defs>
 
-          <!-- =============================================================== -->
+                    <!-- =============================================================== -->
           <!-- ZONA 1: DATASOURCES & INGESTION (Borda tracejada)               -->
           <!-- =============================================================== -->
           <rect x="14" y="20" width="365" height="450" rx="16"
@@ -252,6 +252,37 @@
           <text x="196" y="48" text-anchor="middle" fill="#0ea5e9" font-size="13" font-weight="700" letter-spacing="1.2">
             DATASOURCES &amp; INGESTION
           </text>
+
+          <!-- =============================================================== -->
+          <!-- ZONA 2: ETL / ELT & DATA QA ENGINE                              -->
+          <!-- =============================================================== -->
+          <rect x="398" y="20" width="225" height="450" rx="16"
+                fill="var(--zone-fill)" stroke="var(--zone-stroke)" stroke-width="1.5" />
+          <text x="510" y="48" text-anchor="middle" fill="#14b8a6" font-size="13" font-weight="700" letter-spacing="1.2">
+            ETL / ELT &amp; DATA QA
+          </text>
+
+          <!-- =============================================================== -->
+          <!-- CAMADA TRANSVERSAL: KUBERNETES RUNTIME & AUTOSCALING (HPA)      -->
+          <!-- =============================================================== -->
+          <g class="hover-module"
+             data-title="Kubernetes Runtime &amp; Orquestração (k3d / Cloud)"
+             data-desc="Orquestração de contêineres com Horizontal Pod Autoscaler (Atlas, Apollo, Athena, Helios), isolamento de rede, ConfigMaps e recuperação automática."
+             data-stack="Kubernetes • Docker • HPA • Redis Streams">
+            <rect x="248" y="66" width="363" height="388" rx="16"
+                  fill="#326ce5" fill-opacity="0.06" stroke="#326ce5" stroke-width="1.6" stroke-dasharray="6 4" />
+            <!-- Badge Superior Kubernetes -->
+            <rect x="262" y="56" width="218" height="22" rx="11" fill="#326ce5" />
+            <!-- Ícone Leme Kubernetes -->
+            <circle cx="276" cy="67" r="5.5" fill="none" stroke="#ffffff" stroke-width="1.4" />
+            <line x1="276" y1="60" x2="276" y2="74" stroke="#ffffff" stroke-width="1.2" />
+            <line x1="269" y1="67" x2="283" y2="67" stroke="#ffffff" stroke-width="1.2" />
+            <line x1="271" y1="62" x2="281" y2="72" stroke="#ffffff" stroke-width="1.2" />
+            <line x1="281" y1="62" x2="271" y2="72" stroke="#ffffff" stroke-width="1.2" />
+            <text x="288" y="70.5" fill="#ffffff" font-size="9.5" font-weight="700" letter-spacing="0.6">
+              KUBERNETES • HPA 4 PODS
+            </text>
+          </g>
 
           <!-- Conexões curvas das fontes para o Data Loader -->
           <use href="#path-src-1" fill="none" stroke="#0ea5e9" stroke-width="2" class="flow-pipe" opacity="0.65" />
@@ -277,7 +308,6 @@
           <g class="hover-module" data-title="APIs RESTful &amp; Serviços Web" data-desc="Extração assíncrona via Python (Requests/HTTPX) com paginação, retry e controle de rate limit." data-stack="Python • FastAPI • JSON / XML">
             <circle cx="95" cy="110" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
             <circle cx="95" cy="110" r="39" fill="none" stroke="#0ea5e9" stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
-            <!-- Ícone API / Nuvem -->
             <path d="M82 116h24a6 6 0 0 0 1-11.9 9 9 0 0 0-17.3-2.6A7 7 0 0 0 82 116z" fill="none" stroke="#38bdf8" stroke-width="2" />
             <text x="95" y="160" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">APIs RESTful</text>
           </g>
@@ -285,7 +315,6 @@
           <!-- Fonte 2: Databases SQL & NoSQL -->
           <g class="hover-module" data-title="Bancos Relacionais &amp; NoSQL" data-desc="Leitura incremental de tabelas transacionais, CDC e coleções documentais." data-stack="PostgreSQL • SQL Server • MongoDB">
             <circle cx="95" cy="195" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
-            <!-- Ícone Cilindro DB -->
             <ellipse cx="95" cy="184" rx="13" ry="5" fill="none" stroke="#38bdf8" stroke-width="2" />
             <path d="M82 184v18c0 2.8 5.8 5 13 5s13-2.2 13-5v-18" fill="none" stroke="#38bdf8" stroke-width="2" />
             <path d="M82 193c0 2.8 5.8 5 13 5s13-2.2 13-5" fill="none" stroke="#38bdf8" stroke-width="1.8" />
@@ -295,7 +324,6 @@
           <!-- Fonte 3: ERP, Contábil & Planilhas -->
           <g class="hover-module" data-title="Sistemas Legados, ERP &amp; FP&amp;A" data-desc="Consolidação de relatórios fiscais, CT-e, notas fiscais, rateios e planilhas operacionais." data-stack="ERP • Excel VBA • OpenPyXL • CSV">
             <circle cx="95" cy="280" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
-            <!-- Ícone Planilha / Documento -->
             <rect x="83" y="267" width="24" height="26" rx="3" fill="none" stroke="#38bdf8" stroke-width="2" />
             <line x1="83" y1="275" x2="107" y2="275" stroke="#38bdf8" stroke-width="1.8" />
             <line x1="92" y1="275" x2="92" y2="293" stroke="#38bdf8" stroke-width="1.8" />
@@ -306,17 +334,15 @@
           <!-- Fonte 4: Cloud Storage & Logs -->
           <g class="hover-module" data-title="Cloud Object Storage &amp; Logs" data-desc="Ingestão de eventos operacionais, telemetria GPS, WMS e arquivos brutos em buckets S3." data-stack="AWS S3 • SeaweedFS • Linux Logs">
             <circle cx="95" cy="365" r="34" fill="var(--node-fill)" stroke="#0ea5e9" stroke-width="2" />
-            <!-- Ícone Bucket / Storage -->
             <path d="M83 356h24l-3 19H86l-3-19z" fill="none" stroke="#38bdf8" stroke-width="2" />
             <path d="M87 356c0-4 16-4 16 0" fill="none" stroke="#38bdf8" stroke-width="1.8" />
             <text x="95" y="415" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">AWS S3 / Logs</text>
           </g>
 
-          <!-- Data Loader Hub (Python / Polars) -->
-          <g class="hover-module" data-title="Data Loaders (Ingestão Padronizada)" data-desc="Orquestração de carga idempotente com validação inicial de contratos e conversão colunar." data-stack="Python • Polars • Shell • Docker">
+          <!-- Data Loader Hub (Pod Producer dentro do K8s) -->
+          <g class="hover-module" data-title="Data Loaders (Pod Producer K8s)" data-desc="Orquestração de carga idempotente em contêiner com validação inicial de contratos e publicação em fila." data-stack="Python • FastAPI • Polars • Docker">
             <circle cx="315" cy="235" r="42" fill="var(--node-fill)" stroke="#14b8a6" stroke-width="2.5" />
             <circle cx="315" cy="235" r="48" fill="none" stroke="#14b8a6" stroke-width="1.2" stroke-dasharray="5 4" class="gear-cw" />
-            <!-- Ícone Roteador / Multiplex -->
             <line x1="297" y1="224" x2="325" y2="224" stroke="#14b8a6" stroke-width="2.2" />
             <line x1="297" y1="235" x2="331" y2="235" stroke="#14b8a6" stroke-width="2.2" />
             <line x1="297" y1="246" x2="325" y2="246" stroke="#14b8a6" stroke-width="2.2" />
@@ -324,59 +350,56 @@
             <circle cx="333" cy="235" r="3.5" fill="#38bdf8" />
             <circle cx="328" cy="246" r="3.5" fill="#14b8a6" />
             <text x="315" y="298" text-anchor="middle" fill="var(--text-heading)" font-size="12" font-weight="700">Data Loaders</text>
-            <text x="315" y="314" text-anchor="middle" fill="#14b8a6" font-size="10" font-weight="600">Python • Polars</text>
+            <text x="315" y="314" text-anchor="middle" fill="#14b8a6" font-size="10" font-weight="600">Pod Producer • Polars</text>
           </g>
 
           <!-- Conexão Data Loader -> ETL/ELT -->
-          <line x1="363" y1="235" x2="424" y2="235" stroke="#14b8a6" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+          <line x1="363" y1="235" x2="434" y2="235" stroke="#14b8a6" stroke-width="2.5" marker-end="url(#arrow-teal)" />
           <circle r="4.5" fill="#14b8a6">
             <animateMotion dur="1.1s" repeatCount="indefinite"><mpath href="#path-loader-etl" /></animateMotion>
           </circle>
 
-          <!-- =============================================================== -->
-          <!-- ZONA 2: ETL / ELT & DATA QA ENGINE (Engrenagens Girando!)       -->
-          <!-- =============================================================== -->
-          <rect x="398" y="20" width="225" height="450" rx="16"
-                fill="var(--zone-fill)" stroke="var(--zone-stroke)" stroke-width="1.5" />
-          <text x="510" y="48" text-anchor="middle" fill="#14b8a6" font-size="13" font-weight="700" letter-spacing="1.2">
-            ETL / ELT &amp; DATA QA
-          </text>
+          <!-- Broker & Rate Limiter (Redis Streams + DLQ) -->
+          <g class="hover-module" data-title="Event Broker, Rate Limiter &amp; DLQ" data-desc="Filas distribuídas por Consumer Groups, Token Bucket Rate Limiter e quarentena automática de falhas." data-stack="Redis Streams • Token Bucket • DLQ">
+            <rect x="424" y="88" width="172" height="44" rx="10" fill="var(--node-fill)" stroke="#326ce5" stroke-width="1.6" />
+            <text x="510" y="107" text-anchor="middle" fill="var(--text-heading)" font-size="10.5" font-weight="700">Redis Streams + DLQ</text>
+            <text x="510" y="122" text-anchor="middle" fill="#60a5fa" font-size="9" font-weight="600">Consumer Groups • Rate Limit</text>
+            <line x1="510" y1="132" x2="510" y2="152" stroke="#326ce5" stroke-width="1.6" stroke-dasharray="3 3" />
+          </g>
 
           <!-- Círculo Principal com 2 Engrenagens Engrenadas -->
-          <g class="hover-module" data-title="Motor de Transformação Distribuída &amp; Vetorial" data-desc="Processamento pesado, joins relacionais, Window Functions, limpeza e regras de negócio." data-stack="PySpark • Spark SQL • Polars • dbt">
-            <circle cx="510" cy="205" r="76" fill="#0d9488" />
-            <circle cx="510" cy="205" r="82" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 4" />
+          <g class="hover-module" data-title="Workers Distribuídos &amp; Transformação" data-desc="Pods paralelos executando joins relacionais, Window Functions, limpeza e regras de negócio." data-stack="PySpark • Spark SQL • Polars • dbt">
+            <circle cx="510" cy="222" r="64" fill="#0d9488" />
+            <circle cx="510" cy="222" r="70" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="6 4" />
 
-            <!-- Engrenagem Grande (Gira Sentido Horário) -->
+            <!-- Engrenagem Grande -->
             <g id="gear-big" class="gear-cw">
-              <circle cx="492" cy="196" r="26" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="8 6.5" />
-              <circle cx="492" cy="196" r="20" fill="#0d9488" stroke="#ffffff" stroke-width="3.5" />
-              <circle cx="492" cy="196" r="8" fill="#ffffff" />
+              <circle cx="494" cy="214" r="22" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="7 5.5" />
+              <circle cx="494" cy="214" r="17" fill="#0d9488" stroke="#ffffff" stroke-width="3" />
+              <circle cx="494" cy="214" r="6.5" fill="#ffffff" />
             </g>
 
-            <!-- Engrenagem Menor Engrenada (Gira Sentido Anti-Horário) -->
+            <!-- Engrenagem Menor Engrenada -->
             <g id="gear-small" class="gear-ccw">
-              <circle cx="536" cy="222" r="17" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="6 5.2" />
-              <circle cx="536" cy="222" r="12.5" fill="#0d9488" stroke="#ffffff" stroke-width="3" />
-              <circle cx="536" cy="222" r="5" fill="#ffffff" />
+              <circle cx="532" cy="236" r="14.5" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="5 4.5" />
+              <circle cx="532" cy="236" r="10.5" fill="#0d9488" stroke="#ffffff" stroke-width="2.6" />
+              <circle cx="532" cy="236" r="4" fill="#ffffff" />
             </g>
 
-            <text x="510" y="308" text-anchor="middle" fill="var(--text-heading)" font-size="12" font-weight="700">
+            <text x="510" y="311" text-anchor="middle" fill="var(--text-heading)" font-size="11.5" font-weight="700">
               PySpark • SQL • dbt
             </text>
           </g>
 
-          <!-- Bloco Data QA & Observabilidade abaixo das engrenagens -->
-          <g class="hover-module" data-title="Data QA Gate &amp; Testes Automatizados" data-desc="Validação de contratos de schema, integridade referencial, testes E2E e relatórios de auditoria." data-stack="Playwright • Pytest • Allure Report">
-            <rect x="424" y="342" width="172" height="96" rx="12" fill="var(--node-fill)" stroke="#10b981" stroke-width="1.8" />
-            <circle cx="456" cy="380" r="16" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2" class="qa-pulse" />
-            <!-- Checkmark QA -->
-            <path d="M449 380 l5 5 l10 -11" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="482" y="375" fill="var(--text-heading)" font-size="11.5" font-weight="700">Data QA Gate</text>
-            <text x="482" y="391" fill="#10b981" font-size="10" font-weight="600">Playwright • Pytest</text>
+          <!-- Bloco Data QA & Observabilidade -->
+          <g class="hover-module" data-title="Data QA Gate &amp; Testes Automatizados" data-desc="Validação de contratos de schema, integridade referencial, testes E2E e relatórios de auditoria." data-stack="Playwright • Pytest • Pydantic • Allure">
+            <rect x="424" y="346" width="172" height="92" rx="12" fill="var(--node-fill)" stroke="#10b981" stroke-width="1.8" />
+            <circle cx="456" cy="382" r="15" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2" class="qa-pulse" />
+            <path d="M449 382 l5 5 l10 -11" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="482" y="377" fill="var(--text-heading)" font-size="11.5" font-weight="700">Data QA Gate</text>
+            <text x="482" y="393" fill="#10b981" font-size="10" font-weight="600">Playwright • Pytest</text>
             <text x="510" y="422" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">Schema Checks &amp; Allure</text>
-            <!-- Linha ligando Engrenagens ao QA Gate -->
-            <line x1="510" y1="287" x2="510" y2="342" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3" />
+            <line x1="510" y1="318" x2="510" y2="346" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3" />
           </g>
 
           <!-- Conexão ETL/ELT -> Data Lakehouse -->
@@ -712,6 +735,7 @@
             <img src="https://img.shields.io/badge/Shell_Script-121011?style=for-the-badge&logo=gnubash&logoColor=white" alt="Shell Script" />
             <img src="https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Server" />
             <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+            <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes" />
             <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
             <img src="https://img.shields.io/badge/HTML5_%2F_JS-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5 e JavaScript" />
           </div>
